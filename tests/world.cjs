@@ -73,7 +73,9 @@ async function exercise(browser, width, height) {
     assert(values.every((n, i) => n >= 0 && n <= 100 && (!i || n <= values[i - 1])));
     await page.click('#worldTools [data-key=all]');
     assert.notDeepEqual(await entries.allTextContents(), weekend);
-    assert.equal(await page.locator('#worldHeat i').count(), 366);
+    const year = await page.evaluate(() => DATA.year);
+    const daysInYear = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
+    assert.equal(await page.locator('#worldHeat i').count(), daysInYear);
     assert.equal(
       await page.locator('#worldHeat [data-level]:not([data-level="0"])').count(),
       await page.evaluate(() => DATA.yearDays.length),
