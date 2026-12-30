@@ -1,0 +1,158 @@
+/* A single wall calendar, with one weekday selector for all twelve months. */
+.slide.pulsePage {
+  grid-template-columns: 100%;
+  grid-template-rows: 31% 69%;
+}
+.pulsePage .story {
+  display: grid;
+  grid-template-columns: 55% 43%;
+  grid-template-rows: auto auto auto;
+  gap: 1.4cqh 2%;
+  align-content: center;
+  padding: 0 5%;
+}
+.pulsePage .story h2 {
+  font-size: 7.65cqh;
+}
+.pulsePage .story h2 br {
+  display: none;
+}
+.pulsePage #weekPeak {
+  color: var(--accent);
+}
+.pulsePage .pulseMixer {
+  grid-row: 1 / 4;
+  grid-column: 2;
+  width: 100%;
+  align-self: center;
+  border: 0;
+  padding: 0;
+  text-align: center;
+}
+.pulsePage #weekHits button i {
+  width: 58%;
+  height: 10cqh;
+}
+.pulsePage #weekRead {
+  padding-top: 0.4em;
+}
+.pulsePage .pulseSheet {
+  position: relative;
+  width: 90%;
+  height: 93%;
+  margin-bottom: 2cqh;
+  rotate: none;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 4% 0;
+  padding: 2.5cqh 3.2%;
+  border-radius: calc(2.5 * var(--pulseUnit));
+}
+.pulsePage .pulseSheet::before,
+.pulsePage .pulseSheet::after {
+  content: '';
+  position: absolute;
+  top: calc(-2.15 * var(--pulseUnit));
+  width: calc(1.6 * var(--pulseUnit));
+  height: calc(3.2 * var(--pulseUnit));
+  background: linear-gradient(to right, #fff8e8 48%, #84c4e8 48%);
+  border: max(1.3px, calc(0.36 * var(--pulseUnit))) solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 calc(0.28 * var(--pulseUnit)) var(--ink);
+}
+.pulsePage .pulseSheet::before {
+  left: 23%;
+}
+.pulsePage .pulseSheet::after {
+  right: 23%;
+}
+.pulsePage .pulseHeading {
+  gap: 2.8cqh;
+}
+.pulsePage .pulseLegend {
+  grid-row: 1;
+  grid-column: 2;
+  justify-content: flex-end;
+  gap: 4cqh;
+  border-top: 0;
+  border-bottom: calc(0.33 * var(--pulseUnit)) solid;
+  padding: 0 0 0.55em;
+}
+.pulsePage #pulseGrid {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4% 3%;
+}
+.pulsePage #pulseGrid > div > div {
+  gap: 4% 4%;
+}
+.pulsePage #pulseGrid i.marked {
+  box-shadow: 0 0 0 max(1px, calc(0.27 * var(--pulseUnit))) var(--red);
+}
+
+/* Keep the week controls near the thumb on a phone. */
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .slide.pulsePage {
+    grid-template-rows: 61% 39%;
+  }
+  .pulsePage .art {
+    grid-row: 1;
+  }
+  .pulsePage .pulseSheet {
+    width: 91%;
+    height: 94%;
+    max-height: none;
+    margin: 0;
+    padding: 1.95cqh 3.75%;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    gap: 2.6%;
+  }
+  .pulsePage #pulseGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2.5% 4.5%;
+  }
+  .pulsePage .pulseHeading,
+  .pulsePage #pulseGrid,
+  .pulsePage .pulseLegend {
+    font-size: min(3.4cqw, 2.28cqh);
+  }
+  .pulsePage .pulseLegend {
+    grid-area: auto;
+    justify-content: space-between;
+    border-bottom: none;
+    border-top: 1.4px dashed #10274470;
+    padding: 0.6em 0 0;
+  }
+  .pulsePage .story {
+    display: flex;
+    align-items: center;
+    gap: 1.25cqh;
+    text-align: center;
+  }
+  .pulsePage .story h2 {
+    font-size: min(7.25cqw, 4.8cqh);
+  }
+  .pulsePage .story .eyebrow,
+  .pulsePage .story small {
+    font-size: min(3.3cqw, 2.24cqh);
+  }
+  .pulsePage #weekHits button {
+    font-size: min(3.7cqw, 2.45cqh);
+  }
+  .pulsePage #weekHits button i {
+    height: 7.5cqh;
+  }
+  .pulsePage #weekRead {
+    font-size: min(4.1cqw, 2.7cqh);
+    padding-top: 0.65em;
+  }
+}
+@media (max-aspect-ratio: 53/100) {
+  .pulsePage #pulseGrid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+}

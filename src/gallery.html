@@ -1,0 +1,85 @@
+<div id="gallery" hidden inert aria-hidden="true">
+  <div class="observatory" aria-hidden="true"><div class="portStars"></div><div class="portSky"></div></div>
+  <section class="galleryPane" id="bearing" aria-label="年度角色、MBTI 与协作风格">
+    <div class="vaultCaption">
+      <small>{{year}}　/　<span id="typeOrigin"></span></small>
+      <h2 id="traitName" aria-live="polite"></h2>
+      <div class="typeTools" role="group" aria-label="选择罗盘视图">
+        <button id="showRoles">岗位侧写</button>
+        <button id="showType">MBTI</button>
+        <button id="showFacts">协作风格</button>
+      </div>
+    </div>
+    <div class="instrument">
+      <button id="starDial" aria-label="点按查看罗盘下一项说明"></button>
+      <div id="dialOptions">
+        <div id="roleChoices" hidden role="group" aria-label="不同场景里的你"></div>
+        <div id="typePairs" role="group" aria-label="选择四组 MBTI 偏好"></div>
+        <div id="bearings" hidden role="group" aria-label="查看年度统计"></div>
+      </div>
+    </div>
+    <div class="dialRead">
+      <p id="traitProof" aria-live="polite"></p>
+      <button class="storyCue" id="roleCue" hidden></button>
+      <div id="typeEditor" class="typeTools" hidden>
+        <select id="typeSelect" aria-label="选择已有的 MBTI 类型"><option value="">选择类型</option></select>
+        <button id="clearType">清空</button>
+        <button id="restoreType" hidden>还原推测</button>
+      </div>
+    </div>
+  </section>
+  <section class="galleryPane" id="cabinet" aria-label="年度成就收藏柜">
+    <div class="vaultCaption">
+      <small>{{year}} 航行纪念　<button id="editCard" aria-expanded="false" aria-controls="cardTools">定制卡片</button></small>
+      <h2>你的年度收藏柜</h2>
+    </div>
+    <div class="galleryCase">
+      <div class="showpiece">
+        <div id="cardTools" hidden>
+          <button id="cardZoom" aria-label="放大预览藏品卡" aria-haspopup="dialog" aria-controls="cardViewer">
+            <img id="proofCard" alt="" draggable="false">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>放大预览</span>
+          </button>
+          <div class="cardFields">
+            <label for="cardTitle">卡片标题</label>
+            <input id="cardTitle" autocomplete="off" maxlength="10" type="text" spellcheck="false">
+            <div class="printOptions">
+              <label id="printType"><input type="checkbox" id="cardStyle" checked>MBTI</label>
+              <button id="chooseType">选 MBTI</button>
+              <label id="printRole"><input type="checkbox" id="cardRole" checked>岗位</label>
+              <label id="printWork"><input type="checkbox" id="cardWork">风格</label>
+            </div>
+            <span id="selectionNote" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="glassArch" aria-hidden="true">
+          <div class="glassPane"><div id="heroRelic" class="relic-live"></div></div>
+        </div>
+        <div class="inscription" aria-live="polite" aria-atomic="true">
+          <div class="relicNav">
+            <button id="prevRelic" aria-label="上一件藏品" aria-controls="heroRelic relicWords"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+            <small id="relicNumber"></small>
+            <button id="nextRelic" aria-label="下一件藏品" aria-controls="heroRelic relicWords"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            <small class="swipeLabel">上滑换一件</small>
+          </div>
+          <div class="relicViewport"><div id="relicWords">
+            <h3 id="relicName"></h3>
+            <p id="relicProof"></p>
+          </div></div>
+        </div>
+      </div>
+      <div id="locker" role="group" aria-label="点选纪念物，查看获得原因"></div>
+    </div>
+    <div class="cabinetKeys">
+      <button id="seeProfile">看罗盘</button>
+      <a id="saveShelf" role="button" tabindex="0" download="我的{{year}}-年度藏品.png">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>保存藏品卡
+      </a>
+      <button id="relicScene">回看这一幕</button>
+    </div>
+  </section>
+</div>
+<dialog id="cardViewer" aria-label="藏品卡预览">
+  <img alt="藏品卡" draggable="false">
+  <button aria-label="关闭预览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</dialog>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src blob:; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <title>互动年报生成器 · year-in-review-generator</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="@@FAVICON@@">
+    <style>@@STYLE@@</style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 48 34" width="43" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="30" rx="5" fill="#ff6346"/>
+          <rect x="7" y="7" width="34" height="15" rx="7" fill="#fff8df"/>
+          <path d="M14 14.5H34M11 31L14 26H34L37 31"/>
+          <circle cx="14" cy="14.5" r="4" fill="#fcd75c"/><circle cx="34" cy="14.5" r="4" fill="#fcd75c"/>
+        </svg>
+        <span>YEAR IN REVIEW</span>
+      </div>
+      <span class="local" id="localMode">离线版 · 仅在本机处理</span>
+      <button type="button" class="studioLang" id="studioLanguage" lang="en">English</button>
+      <button type="button" id="openArchive" aria-haspopup="dialog" aria-controls="archive">个人中心</button>
+    </header>
+    <main>
+      <article>
+        <h1>互动年报生成器<span>✦</span></h1>
+        <p class="lead">沿着海岸向上滑，重温一年的对话，拆开年末来信。</p>
+        <div id="siteLinks" hidden>
+          <a href="./demo/" rel="noopener noreferrer" target="_blank">体验完整示例 ↗</a>
+          <a href="./year-in-review-generator.html" download="year-in-review-generator.html">下载离线生成器 ↓</a>
+          <p>文件在浏览器内解析。处理敏感记录时，可先下载，再断网打开。</p>
+        </div>
+        <form autocomplete="off" novalidate>
+          <nav aria-label="选择数据格式">
+            <button id="raw" type="button" aria-pressed="true">多工具导入</button>
+            <button id="custom" type="button" aria-pressed="false">导入文案与统计</button>
+          </nav>
+          <div id="simple">
+            <div class="between">
+              <label for="messages">消息记录 <small>可多选 JSON / JSONL</small></label>
+              <button type="button" class="link" id="example">下载样例</button>
+            </div>
+            <input id="messages" type="file" multiple accept=".json,.ndjson,.jsonl,.txt,application/x-ndjson">
+            <p class="help">支持 Codex、Claude Code、Gemini CLI、OpenCode、Copilot CLI、ChatGPT 和通用消息格式。按东八区统计。</p>
+            <div id="fileSummary" data-no-i18n hidden></div>
+            <section class="row">
+              <label>年份<input type="number" min="2000" max="2199" id="year" required></label>
+              <label>来源名称<input id="source" type="text" maxlength="12" value="我的手记"></label>
+              <label>年度词<input id="word" type="text" maxlength="3" value="继续"></label>
+            </section>
+            <label><input id="profiles" type="checkbox" checked>根据授权文字在本机分析协作岗位和 MBTI（线索不足时略过）</label>
+            <label for="terms">歌单关键词 <small>12 个词，用逗号分隔</small></label>
+            <textarea id="terms" rows="2" spellcheck="false">设计，灵感，写作，相机，跑步，音乐，旅行，阅读，计划，代码，学习，电影</textarea>
+            <details>
+              <summary>给未来的自己写一封信 <small>选填</small></summary>
+              <textarea id="letter" aria-label="信的正文" rows="4" placeholder="每行一段。留空时，根据统计自动写一封短信。"></textarea>
+            </details>
+          </div>
+          <div id="advanced" hidden>
+            <div class="between">
+              <label for="config">文案文件</label><button class="link" type="button" id="sampleConfig">下载 report.json</button>
+            </div>
+            <input type="file" accept=".json" id="config">
+            <div class="between">
+              <label for="stats">统计文件</label><button class="link" type="button" id="sampleStats">下载 stats.json</button>
+            </div>
+            <input type="file" accept=".json" id="stats">
+            <p class="help">用配套的 JSON 文件自定义每一章节。文案与统计的年份、关键词和时区应一致。无需导入原始消息。</p>
+          </div>
+          <label class="saveLocal"><input type="checkbox" id="keepReport">生成后将这份年报存入本机个人中心</label>
+          <div class="actions">
+            <button type="submit" id="generate">生成并预览 <span aria-hidden="true">↗</span></button>
+            <a id="download" aria-disabled="true">下载年报 HTML</a>
+          </div>
+          <p role="status" aria-live="polite" id="status" data-no-i18n></p>
+          <div id="exportData" hidden><button type="button" class="link" id="saveConfig">导出文案 JSON</button>　<button type="button" class="link" id="saveStats">导出统计 JSON</button></div>
+        </form>
+        <footer>分享前请核对文案、来源与统计。含默认素材的年报仅限非商用。</footer>
+      </article>
+      <aside>
+        <div class="between caption"><b id="edition">虚构示例</b><span>向上滑动预览 ↑</span></div>
+        <iframe title="互动年报预览" id="preview" sandbox="allow-scripts allow-downloads"></iframe>
+      </aside>
+    </main>
+    @@ARCHIVE@@
+    <script type="application/json" id="pack">@@PACK@@</script>
+    <script>@@EDITOR@@</script>
+  </body>
+</html>

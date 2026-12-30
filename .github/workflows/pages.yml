@@ -1,0 +1,73 @@
+name: Check and publish Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy to an already enabled GitHub Pages site
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Rebuild using locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run bundle
+          git diff --quiet -- year-in-review-generator.html scripts/validators.mjs || {
+            echo "::error::Run npm run bundle and commit the updated release files."
+            exit 1
+          }
+      - name: Check offline generation and interactions
+        env:
+          BROWSER_CHANNEL: chrome
+        run: npm run check
+      - name: Build the three public files
+        run: |
+          npm run pages
+          sha256sum _site/index.html _site/demo/index.html _site/year-in-review-generator.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'push' && github.event.repository.has_pages == true) ||
+       (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - name: Publish verified artifact
+        id: publish
+        uses: actions/deploy-pages@v5

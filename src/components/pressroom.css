@@ -1,0 +1,760 @@
+/* The saved print doubles as the physical sheet in the last scene. */
+#printCard.printed::after,
+#printCard.printed > :not(#posterPrint) {
+  visibility: hidden;
+}
+#posterPrint,
+#posterProof {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.end #save i {
+  font-style: normal;
+}
+.end #decorate {
+  grid-area: 2 / 3;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  align-self: end;
+  gap: 0.52em;
+  --key-face: var(--cream);
+  color: var(--ink);
+  font-weight: 850;
+  padding: 0.59em 1.2em;
+  font-size: 3.3cqh;
+  border-radius: 5em;
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+.end #decorate svg {
+  width: 1.16em;
+  height: 1.16em;
+}
+.end #decorate:is(:hover, :focus-visible) {
+  --key-face: white;
+}
+.end #flipTape {
+  grid-area: 4 / 3;
+  align-self: start;
+}
+.end .story #restart {
+  grid-area: 5 / 3;
+  margin-top: -6cqh;
+}
+.end #flipTape:disabled + #restart {
+  grid-area: 4 / 3;
+  margin-top: 0;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .end .story:has(#flipTape:disabled) {
+    grid-template-columns: 1fr auto auto 1fr;
+  }
+  .end #flipTape:disabled + #restart {
+    grid-area: 1 / 3 / 3 / -1;
+  }
+  .end #save i {
+    display: none;
+  }
+  .end #decorate {
+    grid-area: 5 / 2;
+    align-self: center;
+    padding: 0.61em 0.78em;
+    font-size: min(3.75cqw, 2.52cqh);
+    gap: 0.32em;
+  }
+  .end #save {
+    grid-area: 5 / 3;
+    padding-inline: 0.94em;
+    font-size: min(3.75cqw, 2.52cqh);
+    gap: 0.32em;
+  }
+  .end #flipTape {
+    grid-area: 5 / 4;
+    align-self: center;
+    font-size: min(3.64cqw, 2.38cqh);
+    gap: 0.36em;
+  }
+  .end .story #restart {
+    grid-area: 1 / 4 / 3 / 6;
+    justify-self: end;
+    align-self: start;
+    margin: 0 5cqw 0 0;
+    font-size: min(3.35cqw, 2.24cqh);
+  }
+}
+#player.insetActive:has(#pressroom:not([hidden])) > #book {
+  translate: none;
+  transition: none;
+}
+#insets > #pressroom:not([hidden]) {
+  width: min(1160px, 100%);
+  height: min(100%, 828px);
+  padding: 0;
+  animation: none;
+}
+#insets #pressBody {
+  --desk: #fff4db;
+  --pen: #102744;
+  --print-blue: #174ac6;
+  display: grid;
+  grid-template-columns: 47% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3%;
+  position: relative;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1.4;
+  font-weight: 720;
+  font-size: clamp(14px, min(1.35vw, 2.2dvh), 19px);
+}
+.pressStage {
+  position: relative;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.pressStage::before {
+  content: '';
+  position: absolute;
+  width: min(86cqw, 88cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #123ca6;
+  box-shadow:
+    0 0 0 1px #7fc7ee88,
+    0 0 0 2cqh #2b6beb,
+    0 0 0 calc(2cqh + 1px) #ffefb680,
+    0 0 0 6cqh #1c55cf;
+  z-index: -1;
+}
+#zoomProof {
+  position: relative;
+  display: block;
+  rotate: -3deg;
+  box-shadow:
+    0 5px 0 #112855,
+    0 12px 24px #10274465;
+  width: min(91cqw, 60cqh);
+  padding: 0;
+  aspect-ratio: 2/3;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: zoom-in;
+}
+#zoomProof::after {
+  content: '';
+  position: absolute;
+  /* Use the empty margin where possible. On narrow sheets the control
+     touches the illustration, clear of the title and the printed numbers. */
+  right: max(-2.8em, calc(50% - 49cqw));
+  bottom: calc(50% - 1.15em);
+  width: 2.3em;
+  height: 2.3em;
+  rotate: 3deg;
+  border: 2px solid;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor 0 0) center / 50% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 50% no-repeat,
+    var(--yellow);
+  box-shadow: 0 0.16em;
+}
+#pressroom.proofLarge #pressBody {
+  display: block;
+}
+.proofLarge .pressStage {
+  height: 100%;
+}
+.proofLarge #pressDesk {
+  display: none;
+}
+.proofLarge #zoomProof {
+  rotate: none;
+  width: min(90cqw, 65cqh);
+  cursor: zoom-out;
+}
+.proofLarge #zoomProof::after {
+  rotate: none;
+  background-size:
+    50% 2px,
+    0;
+}
+#pressDesk {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  width: min(100%, 564px);
+  min-width: 0;
+  min-height: 0;
+  height: min(96%, 34em);
+  background: var(--desk);
+  color: var(--pen);
+  border: 2px solid;
+  border-radius: 15px;
+  padding: 0.86em 1.36em 0.94em;
+  box-shadow: 0 6px 0 var(--pen);
+  margin-bottom: 6px;
+}
+#pressDesk [hidden] {
+  display: none;
+}
+.pressHeading,
+.pressHeading strong,
+.pressLabel,
+.pressData,
+.pressActions,
+#posterShuffle {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.pressHeading {
+  justify-content: space-between;
+  padding-bottom: 0.6em;
+}
+.pressHeading strong {
+  font-size: 1.5em;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  gap: 0.3em;
+}
+.pressHeading svg {
+  width: 0.98em;
+  height: 0.98em;
+  fill: var(--red);
+  rotate: -12deg;
+}
+#insets #pressroom .returnScene {
+  font-size: 1em;
+  min-height: 2.45em;
+  letter-spacing: 0;
+}
+#posterTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 2px solid;
+}
+#posterTabs button {
+  color: #365880;
+  font-size: 1.03em;
+  line-height: 1;
+  font-weight: 820;
+  padding: 0.58em 0.3em;
+  border: 2px solid transparent;
+  border-bottom: none;
+}
+#posterTabs [aria-pressed='true'] {
+  color: var(--pen);
+  background: var(--yellow);
+  border-color: var(--pen);
+  border-radius: 0.56em 0.56em 0 0;
+}
+#pressFields {
+  padding: 1em 0.22em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#posterTitles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.46em;
+  margin-bottom: 1.05em;
+}
+#posterTitles button,
+#posterLayouts button {
+  padding: 0.43em 0.73em;
+  background: #fffaf0;
+  border: 1.5px solid #15396561;
+  border-radius: 2em;
+  font-size: 0.9em;
+}
+#posterTitles [aria-pressed='true'],
+#posterLayouts [aria-pressed='true'] {
+  color: white;
+  background: var(--print-blue);
+  border-color: var(--pen);
+  box-shadow: 0 2px var(--pen);
+}
+#pressWords label {
+  display: grid;
+  grid-template-columns: 3.45em minmax(0, 1fr);
+  gap: 0.4em;
+  align-items: center;
+  line-height: 1.4;
+  margin-top: 0.7em;
+}
+#pressWords input {
+  color: var(--pen);
+  background: #fffaf1;
+  font: inherit;
+  font-size: 0.96em;
+  padding: 0.58em 0.72em;
+  min-width: 0;
+  border: 1.5px solid #15396555;
+  border-radius: 0.44em;
+}
+#pressWords input:focus {
+  outline: 2px solid var(--print-blue);
+  outline-offset: 1px;
+}
+#pressWords input::placeholder {
+  color: #5c6a7d;
+  font-weight: 520;
+}
+.pressLabel {
+  gap: 1em;
+  font-size: 0.93em;
+  margin-bottom: 0.58em;
+}
+.pressLabel button {
+  color: var(--print-blue);
+  font-size: 0.93em;
+  min-height: 2em;
+}
+#pressCount {
+  flex: 1;
+}
+#posterArts,
+#posterThemes,
+#posterRelics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65em;
+}
+#posterArts,
+#posterRelics {
+  margin-bottom: 0.94em;
+}
+#posterRelics button,
+#posterArts button,
+#posterThemes button,
+#posterSlots button {
+  position: relative;
+  border: 2px solid transparent;
+  background: #fffcf4;
+  border-radius: 0.6em;
+  padding: 0.36em 0.18em;
+  font-size: 0.82em;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 1px #12264327;
+}
+#pressFields :is(#posterArts, #posterRelics, #posterThemes, #posterSlots) [aria-pressed='true'] {
+  border-color: var(--print-blue);
+  background: #ffe698;
+  box-shadow: 0 2px var(--print-blue);
+}
+#posterRelics button[aria-pressed='true']::after,
+#posterSlots button[aria-pressed='true']::after {
+  content: attr(data-order);
+  position: absolute;
+  top: -0.33em;
+  right: -0.33em;
+  border-radius: 50%;
+  background: var(--print-blue);
+  color: white;
+  width: 1.6em;
+  line-height: 1.6;
+}
+#posterRelics svg {
+  display: block;
+  width: 85%;
+  height: clamp(35px, 7dvh, 72px);
+  margin: 0 auto 0.2em;
+}
+#posterLayouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65em;
+}
+#posterArts i {
+  display: block;
+  width: 94%;
+  height: clamp(44px, 10.8dvh, 114px);
+  margin: 0 auto 0.46em;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.36em;
+}
+#posterThemes button::before {
+  content: '';
+  display: block;
+  border: 1px solid #1027443b;
+  border-radius: 0.32em;
+  margin: 0 auto 0.42em;
+  width: 88%;
+  height: clamp(20px, 4.5dvh, 48px);
+  background: linear-gradient(114deg, var(--tint) 0 65%, var(--tone) 65% 82%, var(--dot) 82%);
+}
+#posterThemes [value='cream'] {
+  --tint: #fff2d1;
+  --tone: #2150d6;
+  --dot: #ff5c3b;
+}
+#posterThemes [value='mint'] {
+  --tint: #b8f0da;
+  --tone: #155765;
+  --dot: #ffc444;
+}
+#posterThemes [value='sunset'] {
+  --tint: #ffbb81;
+  --tone: #ab342b;
+  --dot: #ff633b;
+}
+#posterThemes [value='midnight'] {
+  --tint: #102951;
+  --tone: #36aea9;
+  --dot: #f8d889;
+}
+#pressFields:has(#pressNumbers:not([hidden])) {
+  padding-top: 0;
+  scroll-padding-top: 3em;
+}
+.statGuide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--desk);
+  font-size: max(11px, 0.85em);
+  padding-block: 0.4em 0.45em;
+}
+#restoreStats {
+  color: var(--print-blue);
+  min-height: 1.8em;
+  white-space: nowrap;
+}
+#pressNumbers {
+  container-type: inline-size;
+}
+#posterSlots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+  padding: 0.25em 0.24em;
+}
+#posterSlots button {
+  font-size: clamp(11px, min(3.1cqi, 2.05dvh), 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0.35em 0.05em;
+  min-height: 44px;
+}
+#posterSlots strong {
+  display: block;
+  color: var(--print-blue);
+  font-weight: 900;
+  font-size: 1.35em;
+  margin-bottom: 0.14em;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+#posterSlots .wideValue {
+  font-size: 1.1em;
+}
+#posterSlots button[aria-pressed='true']::after {
+  top: -0.58em;
+  right: -0.4em;
+  font-size: 0.88em;
+  border: 1px solid var(--pen);
+}
+#posterSlots button:focus-visible {
+  outline: 2px solid var(--print-blue);
+  outline-offset: 2px;
+}
+#posterSlots button:active {
+  transform: translateY(2px);
+}
+@container (max-width: 395px) {
+  #posterSlots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.63em 0.48em;
+  }
+  #posterSlots button {
+    font-size: clamp(11px, 3.85cqi, 14px);
+    padding-block: 0.27em;
+  }
+  .statGuide {
+    font-size: clamp(10px, 3.9cqi, 13px);
+  }
+}
+@container (max-width: 245px) {
+  #posterSlots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .statGuide {
+    flex-wrap: wrap;
+  }
+}
+#pressPaint .printCredit,
+#pressNumbers .printCredit {
+  margin: 0.9em 0 0;
+  color: #365880;
+  font-size: max(12px, 0.81em);
+  font-weight: 570;
+  line-height: 1.5;
+}
+.pressData {
+  padding: 0.68em 0.1em;
+  border-top: 2px dashed #21385b59;
+  font-size: 0.86em;
+  cursor: pointer;
+}
+.pressData label {
+  display: flex;
+  gap: 0.46em;
+  align-items: center;
+  cursor: pointer;
+}
+#chooseStats,
+#clearStats {
+  margin-left: auto;
+  color: var(--print-blue);
+  font-weight: 820;
+  min-height: 2em;
+}
+.pressData input {
+  margin: 0;
+  width: 1.25em;
+  height: 1.25em;
+  appearance: none;
+  border: 1.5px solid var(--pen);
+  border-radius: 0.26em;
+  background: #fffaf0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pressData input:checked {
+  background: var(--print-blue);
+}
+.pressData input:checked::after {
+  content: '';
+  width: 0.35em;
+  height: 0.62em;
+  border: solid white;
+  border-width: 0 0.16em 0.16em 0;
+  transform: translateY(-0.06em) rotate(43deg);
+}
+.pressActions {
+  gap: 1.3em;
+  font-weight: 820;
+}
+.pressActions button {
+  min-height: 2.4em;
+}
+#posterShuffle svg {
+  width: 1.4em;
+  height: 1.4em;
+  rotate: -13deg;
+}
+#posterSave {
+  display: block;
+  margin-left: auto;
+  --key-face: var(--yellow);
+  border: 2px solid;
+  padding: 0.57em 1.4em;
+  font-weight: 900;
+  border-radius: 3em;
+}
+#posterSave:hover {
+  --key-face: #ffae55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pressroom:not([hidden], .proofLarge) #pressDesk {
+    animation: deskIn 0.44s cubic-bezier(0.16, 0.7, 0.27, 1) both;
+  }
+  @keyframes deskIn {
+    from {
+      translate: 0 14%;
+    }
+  }
+  #posterRelics button[aria-pressed='true'] svg {
+    animation: stickPin 0.36s cubic-bezier(0.2, 0.86, 0.3, 1.3);
+  }
+  @keyframes stickPin {
+    from {
+      transform: translateY(-12%) rotate(8deg) scale(1.18);
+    }
+  }
+  #pressDesk button:hover:not([aria-pressed='true']) {
+    background-color: #ffdf9380;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 640px) and (min-height: 500px) {
+  #insets #pressBody {
+    grid-template-columns: 100%;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    font-size: clamp(13px, min(3.66vw, 2dvh), 17px);
+  }
+  #insets > #pressroom:not([hidden]) {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  #pressDesk {
+    height: calc(100% - 6px);
+    padding: 0.32em 0.86em 0.58em;
+    border-radius: 12px;
+  }
+  #pressFields {
+    container-type: size;
+    padding: 0.55em 0.22em;
+  }
+  #pressFields:has(#pressPaint[hidden]) {
+    margin-bottom: 0.42em;
+  }
+  #insets #pressroom .returnScene {
+    min-height: 2.1em;
+  }
+  .pressHeading {
+    padding-bottom: 0.14em;
+  }
+  .pressHeading strong {
+    font-size: 1.26em;
+  }
+  #posterTabs button {
+    padding-block: 0.44em;
+  }
+  #posterTitles {
+    gap: 0.37em;
+    margin-bottom: 0.54em;
+  }
+  #posterTitles button,
+  #posterLayouts button {
+    padding: 0.42em 0.63em;
+  }
+  #pressWords input {
+    padding: 0.4em 0.5em;
+    font-size: 16px;
+  }
+  #pressWords label {
+    margin-top: 0.46em;
+    grid-template-columns: 2.6em minmax(0, 1fr);
+  }
+  #posterRelics,
+  #posterArts,
+  #posterThemes {
+    gap: 0.48em;
+  }
+  #posterRelics button,
+  #posterArts button,
+  #posterThemes button {
+    font-size: clamp(10px, min(3.03vw, 1.7dvh), 14px);
+  }
+  #posterRelics svg {
+    height: 3.38em;
+  }
+  #pressPaint .pressLabel {
+    display: none;
+  }
+  #posterArts {
+    margin-bottom: 0.58em;
+  }
+  #posterArts button,
+  #posterThemes button {
+    padding-block: 0.26em;
+  }
+  #pressPaint #posterArts i {
+    height: clamp(30px, calc(67cqh - 4em), 5.5em);
+    margin-bottom: 0.25em;
+  }
+  #posterThemes button::before {
+    height: clamp(12px, calc(33cqh - 2.1em), 2.3em);
+    margin-bottom: 0.25em;
+  }
+  @container (max-height: 107px) {
+    #posterThemes button {
+      display: flex;
+      gap: 0.35em;
+      align-items: center;
+      justify-content: center;
+    }
+    #posterThemes button::before {
+      width: 1.7em;
+      height: 1.7em;
+      margin: 0;
+    }
+  }
+  #pressPaint .printCredit {
+    margin-top: 0.55em;
+  }
+  .pressData {
+    padding: 0.32em 0.16em;
+  }
+  #posterSave {
+    padding: 0.5em 1em;
+  }
+}
+@media (max-height: 610px) {
+  #pressDesk {
+    padding: 0.32em 0.76em 0.53em;
+  }
+  .pressHeading {
+    padding-bottom: 0.16em;
+  }
+  #insets #pressroom .returnScene {
+    min-height: 2em;
+  }
+  #pressFields {
+    padding-block: 0.43em;
+  }
+  #pressWords input {
+    padding: 0.25em 0.4em;
+  }
+  #posterRelics svg {
+    height: 2.85em;
+  }
+  #posterRelics {
+    margin-bottom: 0.55em;
+  }
+  .pressLabel {
+    margin-bottom: 0.32em;
+  }
+  #posterLayouts button {
+    padding-inline: 0.26em;
+  }
+  #posterTitles button {
+    padding: 0.33em 0.55em;
+  }
+  #posterArts i {
+    height: 3.65em;
+  }
+  #posterTabs button {
+    padding: 0.39em;
+  }
+  .pressData {
+    padding-block: 0.4em;
+  }
+  #insets #pressBody {
+    font-size: 12px;
+  }
+  .pressActions button {
+    min-height: 2em;
+  }
+  #posterSave {
+    padding: 0.38em 0.84em;
+  }
+}
+@media (max-height: 490px) and (min-aspect-ratio: 1/1) {
+  #insets #pressBody {
+    grid-template-columns: 37% minmax(0, 1fr);
+    gap: 1.5%;
+  }
+  #pressDesk {
+    height: calc(100% - 6px);
+  }
+}

@@ -1,0 +1,402 @@
+/* The branch uses the same sheet of coloured paper and both navigation rails. */
+html.readingInset {
+  overflow-y: hidden;
+}
+#player.insetActive:not(.slidingInset) {
+  background-color: var(--inset-paper) !important;
+}
+#player.insetActive :is(header, footer) {
+  color: var(--inset-ink) !important;
+}
+#player.insetActive:not(.slidingInset) > :is(#wash, #sky, #coast, #thread) {
+  visibility: hidden !important;
+}
+#player.insetActive:not(.slidingInset) > :is(#book, #mail) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.slidingInset #insets::before {
+  content: '';
+  position: absolute;
+  inset: -25dvh -7vw;
+  background: var(--inset-paper);
+  box-shadow: -12px 0 28px #10274433;
+  pointer-events: none;
+  z-index: -1;
+}
+#player.insetActive.turningPrint > #book {
+  opacity: 1 !important;
+}
+#player.insetActive.turningPrint > :is(#sky, #coast) {
+  visibility: visible !important;
+}
+.turningPrint :is(#printCard, #paperBack) {
+  backface-visibility: hidden;
+}
+.turningPrint #highlights {
+  pointer-events: none;
+}
+#paperBack {
+  position: absolute;
+  z-index: 1;
+  top: var(--paper-top);
+  left: var(--paper-left);
+  width: var(--paper-width);
+  height: var(--paper-height);
+  container-type: inline-size;
+  color: var(--ink);
+  user-select: none;
+}
+.turningPrint #paperBack {
+  position: fixed;
+  left: var(--lift-left);
+  top: var(--lift-top);
+}
+#paperBack #bDeck {
+  position: relative;
+  overflow: clip;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  background: var(--cream);
+  box-shadow:
+    0 6px 0 #112855,
+    var(--cast, 0 16px) 38px #11285577;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #paperBack #bDeck {
+    transform: var(--pressure, none);
+    transition:
+      transform 0.35s ease-out,
+      box-shadow 0.35s ease-out;
+  }
+  #paperBack:hover #bDeck {
+    transition-duration: 0.2s;
+  }
+  .turningPrint #paperBack #bDeck {
+    transition-property: box-shadow;
+  }
+}
+#paperBack :is(.backHead, .backFoot) {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  width: 88%;
+  left: 6%;
+  gap: 3cqw;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.backHead {
+  top: 0;
+  height: 13%;
+  font-size: 5cqw;
+}
+.backHead svg {
+  width: 11cqw;
+  height: 9cqw;
+  rotate: -7deg;
+}
+.backHead b {
+  margin-left: auto;
+  color: var(--blue);
+  letter-spacing: -0.055em;
+  font-size: 8cqw;
+}
+.backFoot {
+  bottom: 5%;
+  height: 13%;
+  font-size: 5.8cqw;
+  border-block: 0.5cqw solid;
+}
+.backFoot strong {
+  font: inherit;
+  color: var(--cream);
+  background: var(--red);
+  border-radius: 1.5cqw;
+  padding: 0 3cqw;
+  font-size: 9cqw;
+  line-height: 1.4;
+}
+#insets .paperEdge {
+  z-index: 2;
+  position: absolute;
+  width: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fac679, var(--cream));
+  box-shadow: 1px 0 2px #132f6270;
+}
+#insets {
+  display: none;
+}
+.insetActive #insets {
+  display: grid;
+  position: absolute;
+  inset: clamp(56px, 9dvh, 96px) 5%;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  z-index: 3;
+  color: var(--inset-ink);
+}
+#insets > section:not([hidden]) {
+  grid-area: 1 / 1;
+  width: min(100%, 840px);
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-flow: column;
+  gap: clamp(14px, 3.4dvh, 38px);
+  padding-block: min(3dvh, 32px);
+}
+#insets > section[hidden] {
+  display: none;
+}
+#insets .insetHead {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.45vw, 21px);
+  font-size: clamp(26px, min(4.5vw, 5.7dvh), 56px);
+  font-weight: 900;
+  letter-spacing: -0.032em;
+  line-height: 1.27;
+}
+#insets .insetHead::before {
+  content: '';
+  flex: none;
+  width: 0.85em;
+  aspect-ratio: 1;
+  background: currentColor;
+  rotate: -12deg;
+  clip-path: polygon(
+    50% 0,
+    60% 32%,
+    70% 41%,
+    100% 50%,
+    70% 59%,
+    60% 68%,
+    50% 100%,
+    40% 68%,
+    30% 59%,
+    0 50%,
+    30% 41%,
+    40% 32%
+  );
+}
+#insets .insetHead::after {
+  content: '';
+  flex: 1;
+  min-width: 0;
+  order: 1;
+  border-top: 2px dashed;
+  opacity: 0.39;
+}
+#insets .returnScene {
+  order: 2;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0.55em;
+  padding: 0 0.35em;
+  min-height: 44px;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+#insets .returnScene::before {
+  content: '';
+  width: 1.4em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(
+    0 50%,
+    37% 0,
+    46% 13%,
+    25% 41%,
+    100% 41%,
+    100% 59%,
+    25% 59%,
+    46% 87%,
+    37% 100%
+  );
+  transition: translate 0.2s ease-out;
+}
+#insets .returnScene:hover::before {
+  translate: -0.25em;
+}
+#insets > section > :last-child {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: currentColor transparent;
+  padding: 2px clamp(8px, 1.2vw, 18px) 8px 2px;
+  font-size: clamp(16px, min(1.65vw, 2.45dvh), 20px);
+  line-height: 1.88;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 8px;
+}
+#insets :is(button, [tabindex]):focus-visible {
+  outline: 2px dashed;
+  outline-offset: -3px;
+}
+#insets > #toc {
+  width: min(100%, 990px);
+}
+#insets #tocbody {
+  display: grid;
+  grid-template-rows: repeat(var(--inset-rows), auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  column-gap: clamp(24px, 6vw, 90px);
+}
+#insets #tocbody button {
+  display: flex;
+  width: 100%;
+  min-height: clamp(44px, 7.35dvh, 75px);
+  align-items: center;
+  gap: 1.12em;
+  text-align: left;
+  line-height: 1.38;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  padding: 0.48em 0.35em;
+  font-size: clamp(16px, min(2vw, 2.7dvh), 23px);
+  font-weight: 770;
+  color: inherit;
+}
+#insets #tocbody b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25em;
+  height: 1.85em;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8em;
+  font-weight: 900;
+  opacity: 0.72;
+}
+#insets #tocbody button:is(:hover, :focus-visible, [aria-current='true']) b {
+  color: var(--inset-paper);
+  background: var(--inset-ink);
+  rotate: -5deg;
+  opacity: 1;
+}
+#insets #tocbody button[aria-current='true']::after {
+  content: '';
+  width: 0.82em;
+  height: 0.92em;
+  margin-left: auto;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#insets p {
+  margin: 0;
+}
+#insets #notes > :last-child {
+  counter-reset: footnote;
+}
+.reportSite {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 850;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #notes .reportSite { transition: text-decoration-color .18s, color .18s; }
+}
+#notes .reportSite {
+  display: inline-block;
+  padding: .7em 0;
+  color: inherit;
+}
+#notes .reportSite:is(:hover, :focus-visible) {
+  color: var(--yellow);
+}
+#insets #notes p {
+  position: relative;
+  padding: 1em 0 1.1em 3em;
+  border-top: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  counter-increment: footnote;
+}
+#insets #notes p::before {
+  content: counter(footnote, decimal-leading-zero);
+  position: absolute;
+  left: 0.15em;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.035em;
+}
+#insets #usageDetailView > :last-child {
+  display: grid;
+  grid-template-columns: 1fr minmax(270px, 1.65fr);
+  align-items: start;
+  column-gap: 6%;
+}
+#insets #usageDetailView h3 {
+  margin: 0;
+  font-size: 1.26em;
+  font-weight: 900;
+  line-height: 1.6;
+}
+#insets #usageDetailView dl {
+  display: grid;
+  grid-template-columns: minmax(5.5em, 1fr) auto;
+  margin: 0 0 1.7em;
+}
+#insets #usageDetailView :is(dt, dd) {
+  margin: 0;
+  padding-block: 0.19em;
+  border-top: 1px dotted color-mix(in srgb, currentColor 48%, transparent);
+}
+#insets #usageDetailView dd {
+  text-align: right;
+  font-weight: 820;
+  font-variant-numeric: tabular-nums;
+}
+#insets #usageDetailView p {
+  grid-column: 1 / -1;
+  padding-block: 0.42em;
+}
+@media (max-width: 700px) {
+  .insetActive #insets {
+    inset: calc(clamp(46px, 6.9dvh, 68px) + env(safe-area-inset-top)) 6%
+      calc(clamp(51px, 7.4dvh, 68px) + env(safe-area-inset-bottom));
+  }
+  #insets .insetHead {
+    font-size: clamp(19px, 5.72vw, 32px);
+    gap: 7px;
+  }
+  #insets .returnScene {
+    padding: 0;
+    gap: 0.32em;
+  }
+  #insets > section:not([hidden]) {
+    padding-block: 1.15dvh;
+    gap: 1.4dvh;
+  }
+  #insets > section > :last-child {
+    font-size: clamp(15px, 4.1vw, 18px);
+  }
+  #insets #tocbody,
+  #insets #usageDetailView > :last-child {
+    display: block;
+  }
+  #insets #tocbody button {
+    min-height: max(42px, 4.84dvh);
+    font-size: 16px;
+  }
+  #insets #notes p {
+    padding-left: 2em;
+  }
+  #insets #usageDetailView h3 {
+    margin-bottom: 0.38em;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .insetActive #insets {
+    top: 41px;
+    bottom: 41px;
+  }
+  #insets > section:not([hidden]) {
+    padding-block: 3px;
+    gap: 6px;
+  }
+}

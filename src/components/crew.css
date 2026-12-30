@@ -1,0 +1,379 @@
+#highlights .insetHead em {
+  font-style: normal;
+}
+.bEncore {
+  display: grid;
+  place-items: center;
+  padding: 6px 0 0;
+}
+#openCrew {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  font-weight: 850;
+  padding: 0.55em 1em;
+  font-size: clamp(14px, 1.6vw, 18px);
+  background: transparent;
+  color: var(--inset-ink);
+  border: 0;
+  box-shadow: none;
+  min-height: 44px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+#openCrew svg {
+  width: 1.16em;
+  height: 1.16em;
+  transition: translate 0.2s;
+}
+#openCrew:hover svg {
+  translate: 0.18em;
+}
+#insets > #crew:not([hidden]) {
+  width: min(990px, 100%);
+  height: 100%;
+  gap: min(1.4dvh, 18px);
+  padding-block: 1dvh;
+}
+#insets #crewBody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 2px 8px 12px 2px;
+  align-items: start;
+  line-height: 1.54;
+  font-size: clamp(14px, min(1.5vw, 2.3dvh), 17px);
+}
+#crew [hidden] {
+  display: none !important;
+}
+.crewTicket {
+  min-width: 0;
+  background: #fff2d4;
+  color: var(--ink);
+  border: var(--line);
+  box-shadow: 0 5px var(--ink);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 28px);
+}
+.crewTicket h3 {
+  font-size: 1.56em;
+  font-weight: 900;
+  line-height: 1.24;
+  margin: 0;
+}
+.crewTicket p {
+  margin: 0.54em 0;
+  font-weight: 550;
+}
+.crewTicket button {
+  min-height: 36px;
+  font-size: 0.97em;
+  color: var(--blue);
+  font-weight: 810;
+}
+.crewTicket input {
+  background: #fffdf3;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  border: 1.5px solid;
+  padding: 7px;
+  border-radius: 8px;
+}
+.crewCompare {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  margin-block: 0.9em;
+  font-size: 0.93em;
+  cursor: pointer;
+}
+.crewCompare input {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.2em 0 0;
+  accent-color: var(--blue);
+}
+#crewTraits {
+  padding: 0.7em 1em;
+  border: 1px dashed currentColor;
+  background: #fff9e8;
+  border-radius: 12px;
+}
+#crewTraits div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  padding-block: 0.22em;
+}
+#crewTraits b {
+  color: var(--blue);
+}
+.crewTicket details {
+  font-size: 0.91em;
+  margin: 0.7em 0;
+}
+.crewTicket summary {
+  font-weight: 720;
+  cursor: pointer;
+}
+.crewCall,
+.crewLine,
+.crewScoreLine,
+#crewMetric,
+#crewPeers {
+  display: flex;
+  align-items: center;
+  gap: 0.44em;
+}
+.crewCall {
+  justify-content: space-between;
+  font-weight: 850;
+  margin-bottom: 0.6em;
+}
+.crewCall span {
+  color: #a6361f;
+}
+.crewLine button,
+#crewOnline,
+#crewUpload,
+#crewGenerate {
+  white-space: nowrap;
+  color: var(--cream);
+  background: var(--blue);
+  border-radius: 9px;
+  padding: 0.54em 0.76em;
+  border: var(--line);
+}
+#crewOnline,
+#crewUpload,
+#crewGenerate {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 810;
+  text-decoration: none;
+}
+#crewOnline:focus-visible {
+  outline: 2px dashed;
+  outline-offset: -4px;
+}
+#crewGlobalEmpty {
+  justify-self: center;
+  color: #ffdb78;
+  padding: 0.3em 0.8em;
+  border: 1.5px solid;
+  border-radius: 2em;
+  margin-top: 0.45em;
+}
+#crewBody button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.crewLine {
+  margin-top: 1em;
+}
+.crewFields {
+  border-top: 1.5px dashed #10274466;
+  padding-top: 1em;
+}
+.crewFields input:first-child {
+  width: 29%;
+  flex: none;
+}
+#crewCode {
+  font: 800 clamp(16px, 4.6vw, 21px) / 1.4 monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+#crewIssued .crewCall {
+  font-size: 0.9em;
+}
+#crewInput {
+  text-transform: uppercase;
+}
+#crewStatus:not(:empty) {
+  margin-top: 0.7em;
+  color: #843522;
+  font-weight: 680;
+  font-size: 0.94em;
+}
+#crewEmpty {
+  background: linear-gradient(#102847, #155385 62%, #147075);
+  color: var(--cream);
+  border-color: var(--ink);
+  text-align: center;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+}
+#crewEmpty span {
+  color: #ffdb78;
+  font-weight: 900;
+  font-size: 1.6em;
+}
+#crewEmpty svg {
+  width: 100%;
+  height: auto;
+  margin: 0.5em auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crewSail {
+    transform-origin: 165px 115px;
+    animation: crewRock 4.1s ease-in-out infinite alternate;
+  }
+  @keyframes crewRock {
+    from {
+      transform: translateY(1px) rotate(-3deg);
+    }
+    to {
+      transform: translateY(-5px) rotate(3deg);
+    }
+  }
+  #crewBars i::before,
+  #crewRanks div::before {
+    animation: crewWidth 0.5s ease-out both;
+    transform-origin: left;
+  }
+  @keyframes crewWidth {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+#crewPeers {
+  flex-wrap: wrap;
+}
+#crewMetric {
+  margin: 0.9em 0;
+}
+#crewMetric button {
+  flex: 1;
+}
+#crewBody button[aria-pressed] {
+  border-radius: 12px;
+  padding: 0.3em 0.55em;
+  border: 1.5px solid var(--ink);
+  font-size: 0.91em;
+}
+#crewBody [aria-pressed='true'] {
+  color: var(--cream);
+  background: var(--blue);
+}
+.crewScoreLine {
+  font-weight: 800;
+  margin: 0.55em 0;
+}
+.crewScoreLine b {
+  font-size: 1.85em;
+  color: var(--blue);
+}
+#crewRemove {
+  margin-left: auto;
+  font-size: 0.88em;
+}
+#crewBars > div,
+#crewRanks > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.74em;
+  isolation: isolate;
+  position: relative;
+  padding: 0.25em 0;
+}
+#crewBars i {
+  background: #cfddd3;
+  height: 0.65em;
+  border-radius: 1em;
+  overflow: hidden;
+}
+#crewBars i::before,
+#crewRanks div::before {
+  content: '';
+  display: block;
+  width: var(--width);
+  height: 100%;
+  background: #199f92;
+  border-radius: inherit;
+}
+#crewBars div:nth-child(2) i::before {
+  background: #e8582d;
+}
+#crewBars div:nth-child(3) i::before {
+  background: #eaad18;
+}
+#crewTogether {
+  color: #a4351d;
+  font-weight: 860;
+}
+#crewRanks div {
+  border-radius: 8px;
+  padding: 0.58em;
+  margin-block: 0.3em;
+}
+#crewRanks div::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #b1e7d7;
+}
+#crewRanks div:first-child::before {
+  background: #ffda73;
+}
+#crewRanks b {
+  font-size: 1.22em;
+}
+#crewCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line);
+  border-radius: 12px;
+}
+#crewPhoto p,
+#crewBoard p {
+  font-size: 0.86em;
+}
+@media (max-width: 740px) {
+  #insets #crewBody {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 14px;
+  }
+  #crewMetric button {
+    padding-inline: 0.2em;
+  }
+  .crewTicket {
+    padding: 14px;
+  }
+  .crewLine button {
+    padding-inline: 0.5em;
+  }
+}
+@media (max-width: 535px) {
+  #highlights .insetHead em {
+    display: none;
+  }
+  #openCrew {
+    font-size: 13px;
+    padding-inline: 0.8em;
+  }
+}
+@media (max-width: 359px) {
+  #insets #crew .insetHead::before,
+  #insets #highlights .insetHead::before {
+    display: none;
+  }
+  .crewFields {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .crewFields input:first-child {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+}

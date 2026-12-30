@@ -1,0 +1,100 @@
+<style>
+.scope-demo{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:5/4;container-type:inline-size;background:transparent;margin:0;padding:0;color:#102744;line-height:1;font-family:inherit}
+.scope-demo svg.scope-face{display:block;width:100%;height:100%;overflow:visible}
+.scope-demo .scope-live{opacity:0;transition:opacity .18s ease-out}
+.scope-demo.scope-full .scope-live{opacity:1;transition-delay:.26s}
+.scope-demo .scope-trace{transition:stroke .2s}
+.scope-demo .scope-marker{transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:transform .25s ease-in-out}
+.scope-demo.scope-full .scope-marker{transform:scale(1);transition-delay:.2s}
+.scope-demo button.scope-switch{appearance:none;position:absolute;top:77%;left:23%;width:54%;height:15%;border:3px solid #102744;border-width:clamp(2px,.88cqw,5px);border-radius:3.5cqw;background:#ff5939;box-shadow:inset 0 .75cqw 0 #ff9576,inset 0 -.75cqw 0 #d9472b,0 1.25cqw 0 #102744;color:#102744;display:flex;align-items:center;justify-content:center;gap:1.6cqw;padding:0;margin:0;font:inherit;font-size:16px;font-size:4.6cqw;font-weight:900;letter-spacing:.035em;line-height:1.1;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:transform .13s,box-shadow .13s,background .16s;-webkit-tap-highlight-color:transparent}
+.scope-demo button.scope-switch::before{content:'';position:absolute;inset:-1.8cqw -.6cqw}
+.scope-demo.scope-full button.scope-switch{background:#a7e6c2;box-shadow:inset 0 .75cqw 0 #d3ffe3,inset 0 -.75cqw 0 #73ba9d,0 1.25cqw 0 #102744}
+.scope-demo button.scope-switch:focus-visible{outline:3px solid #2054db;outline-offset:1.6cqw}
+.scope-demo button.scope-switch:active{transform:translateY(1cqw);box-shadow:0 .22cqw 0 #102744}
+.scope-demo .scope-icon{display:block;width:5.4cqw;height:5.4cqw;flex:none;transition:transform .3s}
+.scope-demo.scope-full .scope-icon{transform:rotate(-180deg)}
+.scope-demo.scope-full .scope-plus{opacity:0}
+@media(prefers-reduced-motion:reduce){.scope-demo .scope-live,.scope-demo .scope-marker,.scope-demo button.scope-switch,.scope-demo .scope-icon{transition:none!important}}
+</style>
+<div class="scope-demo" id="scope-demo-26">
+  <svg class="scope-face" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scope-desc-26">
+    <title id="scope-desc-26">示意数据，每隔十个点抽取一个点，曲线平缓。</title>
+    <defs>
+      <pattern id="scope-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+        <circle cx="3.5" cy="3.5" r="1.6" fill="#102744" opacity=".16"/>
+      </pattern>
+      <pattern id="scope-grid" width="42" height="34" x="65" y="108" patternUnits="userSpaceOnUse">
+        <path d="M0 34V0H42" fill="none" stroke="#a7e6c2" opacity=".32" stroke-width="2"/>
+        <path d="M0 17H42 M21 0V34" fill="none" stroke="#a7e6c2" opacity=".16" stroke-dasharray="2 4" stroke-width="1.5"/>
+      </pattern>
+      <pattern id="scope-scan" width="6" height="6" patternUnits="userSpaceOnUse">
+        <path d="M0 0H6" stroke="#a7e6c2" stroke-width="1.5" opacity=".07"/>
+      </pattern>
+      <g id="scope-screw" stroke="#102744" stroke-width="3.5">
+        <circle r="10" fill="#e2d5b3"/><path d="M-5 5 5-5" stroke-linecap="round"/>
+      </g>
+      <clipPath id="scope-screen"><rect x="49" y="94" width="530" height="243" rx="24"/></clipPath>
+      <path id="scope-vent" d="M0 0h48" stroke="#102744" stroke-width="8" stroke-linecap="round"/>
+    </defs>
+    <g stroke="#102744" stroke-width="8" stroke-linejoin="round">
+      <rect x="16" y="21" width="616" height="485" rx="45" fill="#102744"/>
+      <rect x="7" y="6" width="616" height="489" rx="45" fill="#dabe8b"/>
+      <rect x="7" y="6" width="616" height="476" rx="45" fill="#fff3d7"/>
+    </g>
+    <path d="M13 364Q35 395 93 389L599 381 610 417Q624 469 574 477H55Q13 477 13 436Z" fill="url(#scope-dots)"/>
+    <path d="M22 61V51Q22 21 54 21H228" fill="none" stroke="#fffdf4" stroke-width="9" stroke-linecap="round"/>
+    <use href="#scope-screw" x="44" y="44"/><use href="#scope-screw" x="586" y="44"/>
+    <g fill="#102744">
+      <circle cx="85" cy="44" r="13"/>
+      <circle cx="85" cy="44" r="8" fill="#ff5939"/>
+      <circle cx="83" cy="41" r="3" fill="#fff3d7"/>
+      <text x="110" y="54" font-size="28" font-weight="800" letter-spacing="3">示意数据</text>
+      <path d="M266 42h163v5H266z"/>
+      <path d="M445 57l13-26h19l-13 26z" fill="#2054db"/>
+      <path d="M473 57l13-26h19l-13 26z" fill="#ff5939"/>
+      <path d="M501 57l13-26h19l-13 26z"/>
+      <path d="M529 57l13-26h19l-13 26z"/>
+    </g>
+    <rect x="30" y="76" width="570" height="287" rx="41" fill="#102744"/>
+    <rect x="43" y="88" width="544" height="257" rx="31" fill="#071d31"/>
+    <g clip-path="url(#scope-screen)">
+      <rect x="49" y="94" width="530" height="243" fill="#123e46"/>
+      <rect x="49" y="94" width="530" height="243" fill="url(#scope-grid)"/>
+      <rect x="49" y="94" width="530" height="243" fill="url(#scope-scan)"/>
+      <path d="M55 244H573" stroke="#a7e6c2" stroke-dasharray="4 6" stroke-width="2" opacity=".6"/>
+      <path d="M46 95H186L85 341H46Z M211 95H234L133 341H110Z" fill="#a7e6c2" opacity=".055"/>
+      <path d="M49 114Q55 101 72 101H554Q578 101 578 125" fill="none" stroke="#a7e6c2" opacity=".17" stroke-width="7"/>
+      <rect x="67" y="115" width="174" height="44" rx="9" fill="#102744" opacity=".92"/>
+      <text class="scope-count" x="154" y="146" font-family="ui-monospace,Consolas,monospace" font-size="27" font-weight="bold" fill="#a7e6c2" text-anchor="middle">19 / 181</text>
+      <g class="scope-live" stroke="#ff7950" stroke-width="3.5">
+        <path d="M383 115V322" stroke-dasharray="6 6"/>
+        <path d="M375 314H391L383 323Z" fill="#ff7950" stroke-linejoin="round"/>
+      </g>
+      <g stroke="#a7e6c2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path class="scope-trace" id="scope-trace-26" stroke-width="5.2"/>
+        <use href="#scope-trace-26" stroke-width="14" opacity=".15"/>
+      </g>
+      <g class="scope-points" fill="#123e46" stroke="#a7e6c2" stroke-width="3.6"></g>
+      <g class="scope-live">
+        <g class="scope-marker"><circle cx="383" cy="136" r="22" fill="#ff5939" opacity=".25"/><circle cx="383" cy="136" r="10" fill="#ff5939" stroke="#fff3d7" stroke-width="4"/></g>
+      </g>
+    </g>
+    <path d="M71 351H559" stroke="#405676" stroke-width="4" stroke-linecap="round"/>
+    <g class="scopeKnob" transform="translate(85 429)" stroke="#102744">
+      <circle cy="3" r="39" stroke-width="7" fill="#102744"/>
+      <circle cy="-3" r="38" stroke-width="5" fill="#2054db"/>
+      <circle cy="-3" r="27" stroke-width="4" fill="#fff3d7"/>
+      <path d="M5-11 15-24" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-45-4h-6 M-41-23l-5-3 M-32-37l-4-5 M-16-46l-2-6 M0-49v-6 M16-46l2-6 M32-37l4-5 M41-23l5-3 M45-4h6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(516 392) skewX(-12)">
+      <use href="#scope-vent"/><use href="#scope-vent" y="15"/><use href="#scope-vent" y="30"/><use href="#scope-vent" y="45"/><use href="#scope-vent" y="60"/>
+    </g>
+  </svg>
+  <button type="button" class="scope-switch" aria-describedby="scope-desc-26">
+    <svg class="scope-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+      <circle cx="13" cy="13" r="10"/><path d="M21 21 29 29 M9 13h8"/><path class="scope-plus" d="M13 9v8"/>
+    </svg>
+    <span>展开全部采样点</span>
+  </button>
+</div>

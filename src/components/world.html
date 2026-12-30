@@ -1,0 +1,43 @@
+<section hidden id="world" aria-label="全球排行">
+  <div class="insetHead">全球排行<button class="returnScene" id="worldBack" aria-controls="crew">好友航线</button></div>
+  <div id="worldBody">
+    <div class="crewTicket worldFilters">
+      <div class="crewCall"><span id="worldYear">{{year}}　/　年度榜单</span><b id="worldMode"></b></div>
+      <button id="worldJump">查看当前榜单 ↓</button>
+      <h3>Agent 工具</h3>
+      <div id="worldTools" role="group" aria-label="Agent 工具"></div>
+      <h3>排行指标</h3>
+      <div id="worldMetrics" role="group" aria-label="排行指标"></div>
+      <div id="worldModel" hidden><h3>模型系列</h3><div id="worldFamilies" role="group" aria-label="模型系列"></div></div>
+    </div>
+    <div class="crewTicket worldResults">
+      <div class="crewCall"><span id="worldScope"></span><button id="worldRefresh" hidden>刷新</button></div>
+      <h3 id="worldTitle"></h3>
+      <p id="worldNote"></p>
+      <div id="worldPersonal">
+        <span>我的记录</span><strong id="worldValue"></strong>
+        <span id="worldPlace"></span>
+      </div>
+      <button id="worldUpload" hidden>上传报告摘要</button>
+      <a id="worldNickname" hidden target="_blank" rel="noopener noreferrer"></a>
+      <div id="worldJoin" hidden>
+        <label><input id="worldConsent" type="checkbox"><span id="worldConsentText"></span></label>
+        <button id="worldPublish" disabled>用昵称上榜</button>
+      </div>
+      <button id="worldWithdraw" hidden>退出此榜</button>
+      <a id="worldPublic" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a id="worldLogin" hidden href="/auth/login?next=choose-world" target="_blank" rel="noopener noreferrer"></a>
+      <p id="worldStatus" role="status"></p>
+      <a id="worldReports" hidden></a>
+      <ol id="worldEntries" aria-label="公开排名"></ol>
+      <p class="worldFoot" id="worldFoot">同年、同工具、同指标比较，按数值从高到低排序，同分并列。仅统计自愿参与的用户，缺失数据不计入。</p>
+      <section id="worldInsights">
+        <h3>我的活跃日历</h3>
+        <div id="worldHeat" aria-label="每日消息热力图"></div>
+        <div class="heatLegend"><span id="worldDay"></span><span>少 <i></i> 多</span></div>
+        <h3>常用模型系列</h3>
+        <div id="worldPreferences"></div>
+      </section>
+    </div>
+  </div>
+</section>

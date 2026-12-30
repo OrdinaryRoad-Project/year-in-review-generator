@@ -1,0 +1,42 @@
+.mixes .lp :is(.record, .sleeve) {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mixes .lp.turning .sleeve {
+  transform-origin: center !important;
+  transform: perspective(940px) translate(var(--slide), var(--lift)) rotateY(var(--turn)) !important;
+  transition: none;
+}
+.mixes .lp.turning .lpquote {
+  rotate: x var(--caption-turn);
+}
+/* On the exposed vinyl, outside the text area and the story link. */
+.mixHint {
+  position: absolute;
+  pointer-events: none;
+  left: 120%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.27em;
+  color: #fff4cb;
+  font-size: clamp(10px, min(3.2cqw, 2.4cqh), 15px);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #102744;
+}
+.mixHint::before {
+  content: '';
+  width: 0.54em;
+  height: 0.54em;
+  border-top: 2px solid #ffda55;
+  border-left: 2px solid #ffda55;
+  transform: rotate(45deg);
+}
+.mixes:not(.active) .mixHint,
+.mixes .turning .mixHint {
+  visibility: hidden;
+}

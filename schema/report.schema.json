@@ -1,0 +1,441 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "storyCue": {
+      "description": "「听这段故事」指向的月份或章节。月份使用不补零的自然月。",
+      "type": "string",
+      "enum": [
+        "month:1", "month:2", "month:3", "month:4", "month:5", "month:6",
+        "month:7", "month:8", "month:9", "month:10", "month:11", "month:12",
+        "calendar", "song", "signal", "details", "tokens", "letter"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2199
+    },
+    "offsetMinutes": {
+      "type": "integer",
+      "minimum": -720,
+      "maximum": 840
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 17
+    },
+    "dataNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "song": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3
+        },
+        "memory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "joke": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        }
+      },
+      "required": [
+        "word",
+        "memory",
+        "joke"
+      ]
+    },
+    "memories": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^([1-9]|1[0-2])$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 26
+            }
+          },
+          "required": [
+            "date",
+            "text"
+          ]
+        }
+      }
+    },
+    "albums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "date": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "cue": { "$ref": "#/definitions/storyCue" }
+        },
+        "required": [
+          "title",
+          "terms",
+          "date",
+          "quote"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["demo", "activity"] },
+        "stamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 21
+        },
+        "title": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 34
+        },
+        "prompt": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "answer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "stamp",
+        "title",
+        "quote",
+        "prompt",
+        "answer"
+      ]
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stamp": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 22
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 43
+              }
+            },
+            "required": [
+              "stamp",
+              "text"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "comment": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "title",
+        "quotes",
+        "comment"
+      ]
+    },
+    "letter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 22
+        },
+        "title": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 27
+        },
+        "intro": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 1,
+          "maxItems": 24
+        },
+        "citation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "在回信第几段后插入引文，从第 1 段开始计数。"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "\\S"
+            }
+          },
+          "required": ["after", "text"]
+        },
+        "sign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 38
+        }
+      },
+      "required": [
+        "stamp",
+        "title",
+        "quote",
+        "intro",
+        "paragraphs",
+        "sign"
+      ]
+    },
+    "mbti": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[EI][SN][TF][JP]$",
+          "minLength": 4,
+          "maxLength": 4
+        },
+        "reasons": {
+          "type": "array",
+          "description": "按四个字母的顺序逐项说明观察依据。明确标注证据薄弱的维度，不引用私人原话。",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 56,
+            "pattern": "[^\\s\\u200B-\\u200F\\u2060]",
+            "not": { "pattern": "[<>\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]" }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "reasons"
+      ]
+    },
+    "roles": {
+      "type": "array",
+      "description": "有实例支撑的年度协作角色。首项为主，其余展现不同侧面，不推断实际职业。",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "^[A-Za-z\\p{Script=Han}]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "^[A-Za-z\\p{Script=Han}]+$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 56,
+            "pattern": "[^\\s\\u200B-\\u200F\\u2060]",
+            "not": { "pattern": "[<>\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]" }
+          },
+          "cue": {
+            "anyOf": [
+              { "$ref": "#/definitions/storyCue" },
+              { "const": "playlist" }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "reason"
+        ]
+      }
+    },
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 15
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "motto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "name",
+        "summary",
+        "motto"
+      ]
+    }
+  },
+  "required": [
+    "year",
+    "offsetMinutes",
+    "source",
+    "intro",
+    "dataNote",
+    "song",
+    "memories",
+    "albums",
+    "signal",
+    "pair",
+    "letter",
+    "award"
+  ]
+}

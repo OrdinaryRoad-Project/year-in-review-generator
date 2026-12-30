@@ -1,0 +1,111 @@
+.relic-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .relic-ticket,
+  .relic-envelope {
+    --relic-motion: relic-stamp 0.53s ease-out;
+  }
+  .relic-prism {
+    --relic-motion: relic-wheel 2.8s cubic-bezier(0.21, 0.62, 0.29, 1);
+  }
+  .relic-radio {
+    --relic-motion: relic-dial 1.5s ease-in-out;
+  }
+  .relic-lamp {
+    --relic-motion: relic-orbit 3.8s ease-in-out infinite;
+  }
+  .relic-meter {
+    --relic-motion: relic-sweep 1.3s ease-in-out;
+  }
+  .relic-press {
+    --relic-motion: relic-feed 0.78s ease-out;
+  }
+  .relic-beacon {
+    --relic-motion: relic-beam 4s ease-in-out infinite;
+  }
+  :is(.relic-live, button:hover, button:focus-visible) .relic-art .relic-detail {
+    animation: var(--relic-motion);
+  }
+  @keyframes relic-stamp {
+    0% {
+      transform: scale(1.17);
+    }
+    50% {
+      transform: scale(0.96);
+    }
+    76% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes relic-wheel {
+    to {
+      transform: rotate(720deg);
+    }
+  }
+  @keyframes relic-dial {
+    25% {
+      transform: rotate(-62deg);
+    }
+    62% {
+      transform: rotate(53deg);
+    }
+    87% {
+      transform: rotate(-5deg);
+    }
+  }
+  @keyframes relic-orbit {
+    25% {
+      transform: rotate(-6deg);
+    }
+    75% {
+      transform: rotate(6deg);
+    }
+  }
+  @keyframes relic-sweep {
+    0% {
+      transform: rotate(-90deg);
+    }
+    38% {
+      transform: rotate(18deg);
+    }
+    61% {
+      transform: rotate(-10deg);
+    }
+    82% {
+      transform: rotate(4deg);
+    }
+    94% {
+      transform: rotate(-1deg);
+    }
+  }
+  @keyframes relic-feed {
+    0%,
+    20% {
+      transform: translateY(18px);
+    }
+    36%,
+    56% {
+      transform: translateY(10px);
+    }
+    74%,
+    90% {
+      transform: translateY(4px);
+    }
+  }
+  @keyframes relic-beam {
+    0%,
+    100% {
+      transform: scaleX(1);
+    }
+    50% {
+      transform: scaleX(0.16);
+    }
+  }
+}

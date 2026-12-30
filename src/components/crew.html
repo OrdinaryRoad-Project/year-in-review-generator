@@ -1,0 +1,69 @@
+<section hidden id="crew" aria-label="好友匹配与小组排行">
+  <div class="insetHead">好友航线<button class="returnScene" id="crewBack" aria-controls="highlights">返回电台</button></div>
+  <div id="crewBody">
+    <div class="crewTicket">
+      <div class="crewCall"><span id="crewYear">船票　/　{{year}}</span><button id="crewExample">体验三位示例好友 ↗</button></div>
+      <h3>邀朋友，一起登船</h3>
+      <p id="crewLocal">离线版可以和示例好友比排行、存合照。想邀请真实好友，请在个人中心登录并上传报告摘要。</p>
+      <a id="crewReports" hidden></a>
+      <div id="crewLogin" hidden>
+        <p>登录后可在会客厅邀请好友。想比较年报，请在「我的年报」上传逐日和分时统计，再生成好友码或输入朋友的码。</p>
+        <a id="crewOnline" href="/auth/login?next=crew" target="_blank" rel="noopener noreferrer">登录好友会客厅 ↗</a>
+      </div>
+      <button id="crewUpload" hidden>上传报告摘要</button>
+      <div id="crewSigned" hidden>
+        <p>好友码有效期 24 小时，仅持码好友可匹配。</p>
+        <details><summary>会分享哪些数字？</summary><p>持码好友可查看年份、活跃天数、最长连续天数，以及时段、星期和季度的消息占比。</p><p id="crewPreview"></p></details>
+        <label class="crewCompare" id="crewOffer" hidden><input id="crewOfferCheck" type="checkbox"><span id="crewOfferText"></span></label>
+        <button id="crewGenerate">授权并生成好友码</button>
+        <div id="crewIssued" hidden>
+          <div class="crewLine"><input readonly id="crewCode" aria-label="我的好友码" autocomplete="off"><button id="crewCopy">复制好友码</button></div>
+          <div class="crewCall"><span id="crewExpiry"></span><button id="crewRevoke">撤销好友码</button></div>
+        </div>
+        <label class="crewCompare" id="crewCompare" hidden><input id="crewCompareCheck" type="checkbox"><span id="crewCompareText"></span></label>
+        <div class="crewLine crewFields"><input id="crewName" placeholder="备注名" aria-label="好友备注名" maxlength="12" autocomplete="off"><input id="crewInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 位好友码" maxlength="6" aria-label="好友码"><button id="crewAdd">加入</button></div>
+        <p>仅限同一年，最多六人。备注只留在本页，刷新后清空。</p>
+      </div>
+      <div id="crewStatus" role="status"></div>
+    </div>
+    <div id="crewEmpty" class="crewTicket">
+      <span>还差一张船票</span>
+      <svg aria-hidden="true" viewBox="0 0 340 153">
+        <path fill="#fff1b3" d="M242 12a34 34 0 1 0 33 50A37 37 0 0 1 242 12Z"/>
+        <path d="M6 109Q60 100 106 110T209 109T336 108V151H6Z" fill="#168ba1"/>
+        <path stroke="#86e1d6" d="M14 121h83m-60 10h35m202-7h53m-100 15h68m-167-5h61" stroke-width="3" stroke-linecap="round"/>
+        <g class="crewSail" stroke="#102744" stroke-width="3" stroke-linejoin="round">
+          <path d="M89 102h153l-22 22H110Z" fill="#fd7246"/>
+          <path d="M158 15v87M154 24 94 92h60Z" fill="#fff3d7"/>
+          <path d="m165 31 44 61h-44Z" fill="#fac445"/>
+          <path d="M158 12h34l-8 7 8 7h-34Z" fill="#ff7040"/>
+        </g>
+        <g fill="#ffd250"><use href="#star" x="46" y="18" width="24" height="24"/><use href="#star" x="294" y="76" width="13" height="13"/></g>
+      </svg>
+      <p>谁和你总在同一个时段出现？等朋友加入，看看你们的共同节奏，留下一张合照。</p>
+      <button id="crewGlobalEmpty" aria-controls="world">全球排行 →</button>
+    </div>
+    <div id="crewResult" class="crewTicket" hidden>
+      <div class="crewCall"><span id="crewHeadline"></span><button id="crewClear">全部清空</button></div>
+      <div id="crewPeers" role="group" aria-label="选择要比较的好友"></div>
+      <div class="crewScoreLine">双人契合度 <b id="crewScore"></b><button id="crewRemove">移除这位</button></div>
+      <div id="crewBars"></div>
+      <p id="crewStory"></p>
+      <div id="crewTraits" hidden></div>
+      <p id="crewTogether"></p>
+      <details><summary>怎么算的？</summary><p>比较四个六小时时段、星期和季度的消息分布。每一项取各人占比的最小值再相加，最后对可比较的维度取平均。人数越多，共同部分通常越少。仅供趣味回顾。</p></details>
+    </div>
+    <div id="crewBoard" class="crewTicket" hidden>
+      <div class="crewCall"><h3>好友排行</h3><button id="crewGlobal" aria-controls="world">全球排行 →</button></div>
+      <div id="crewMetric" role="group" aria-label="选择排行项目"><button data-key="days">活跃日</button><button data-key="streak">最长连续</button><button data-key="night">晚间占比</button></div>
+      <div id="crewRanks"></div>
+      <p>仅限本页成员。晚间按 18 点至午夜前的消息占比计算。同分并列，缺数据不计名次。</p>
+    </div>
+    <div id="crewPhoto" class="crewTicket" hidden>
+      <div class="crewCall"><h3>航行合照</h3><button id="crewPhotoMode">改为双人</button></div>
+      <canvas id="crewCanvas" width="1080" height="810" role="img" aria-label="朋友们一起乘船的纪念合照"></canvas>
+      <div class="crewLine"><input id="crewWish" aria-label="给朋友的留言" maxlength="24" placeholder="写一句留言" autocomplete="off"><button id="crewDownload">存合照 ↓</button></div>
+      <p>仅保存画面中的称呼、年份、契合度和留言。</p>
+    </div>
+  </div>
+</section>

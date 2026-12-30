@@ -1,0 +1,33 @@
+name: 提出建议
+description: 描述使用场景、期望的体验或希望支持的新数据格式。
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容会公开。** 请用虚构情境说明需求。涉及安全风险时，请按仓库根目录的 `SECURITY.md` 私下报告。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 你想完成什么？
+      description: 说说你在哪一步遇到了困难，现有方式有什么不便。
+      placeholder: 我想在每年制作年报时复用上一年的歌单关键词，现在需要逐个重新输入。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望怎样操作，得到什么结果？
+      description: 如建议新增导入格式，请说明工具、导出格式及所需字段。举例时只用虚构数据。
+      placeholder: 希望能从旧文案中单独导入关键词，年份和来信仍使用本次填写的内容。
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前检查
+      options:
+        - label: 我已检查标题和正文，未附真实记录、个人截图、年报成品、本机路径或凭据。
+          required: true

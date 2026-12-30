@@ -1,0 +1,55 @@
+{
+  "name": "year-in-review-generator",
+  "version": "1.6.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "🎞️ 互动年报生成器 · 回看这一年与 AI 的对话，拆开一封写给你的年末来信。选择对话，让助手从你的经历写到明年的期望，也可以只在本机统计，生成离线互动年报。",
+  "keywords": [
+    "year-in-review",
+    "wrapped",
+    "ai-agent",
+    "codex",
+    "claude-code",
+    "chatgpt",
+    "token-usage",
+    "gsap",
+    "data-visualization",
+    "offline-first",
+    "annual-report"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "stats": "node scripts/stats.mjs",
+    "test": "node --test tests/report.test.mjs tests/stats.test.mjs tests/adapters.test.mjs tests/generate.test.mjs tests/usage.test.mjs tests/portable.test.mjs tests/pages.test.mjs tests/components.test.mjs tests/travel-profile.test.mjs tests/work-style.test.mjs tests/profiles.test.mjs tests/daypart.test.mjs tests/crew-model.test.mjs tests/ranking.test.mjs",
+    "pages": "node scripts/pages.mjs",
+    "screenshots:readme": "node scripts/readme-images.mjs",
+    "test:poster": "node tests/poster.cjs",
+    "test:gallery": "node tests/gallery.cjs",
+    "test:paths": "node tests/story-paths.cjs",
+    "test:gestures": "node tests/playlist-drag.cjs && node tests/dial-turn.cjs && node tests/cabinet-swipe.cjs",
+    "test:parity": "node tests/parity.cjs",
+    "test:highlights": "node tests/highlights.cjs && node tests/crew.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:continuity": "node tests/continuity.cjs",
+    "test:transitions": "node tests/transitions.cjs",
+    "check": "npm test && npm run build && npm run studio && npm run test:browser && npm run test:transitions && npm run test:continuity && npm run test:studio && npm run test:parity && npm run test:highlights && npm run test:poster && npm run test:gallery && npm run test:paths && npm run test:gestures && npm run test:world",
+    "test:world": "node tests/world.cjs && node tests/world-nickname.cjs",
+    "format": "prettier --write src/*.js src/*.css src/components/*.js src/components/*.css scripts/*.mjs tests/*.mjs tests/*.cjs studio/*.js studio/*.css",
+    "studio": "node scripts/studio.mjs",
+    "test:studio": "node tests/studio.cjs && node tests/archive.cjs",
+    "generate": "node scripts/generate.mjs",
+    "bundle": "node scripts/studio.mjs --bundle"
+  },
+  "dependencies": {
+    "ajv": "8.18.0",
+    "gsap": "3.13.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}

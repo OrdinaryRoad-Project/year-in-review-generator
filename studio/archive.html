@@ -1,0 +1,143 @@
+<dialog id="archive" aria-labelledby="archiveHeading">
+  <div class="archiveWrap">
+    <div class="archiveBar">
+      <strong>
+        <svg
+          aria-hidden="true"
+          width="37"
+          viewBox="0 0 42 31"
+          fill="#ff6034"
+          stroke="#102d49"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="2" width="38" height="27" rx="5" />
+          <rect x="7" y="7" width="28" height="13" rx="5" fill="#fff4d8" />
+          <circle cx="13" cy="13.5" r="3.3" fill="#ffda60" />
+          <circle cx="29" cy="13.5" r="3.3" fill="#ffda60" />
+          <path d="M16 13.5h10M10 29l2-5h18l2 5" fill="none" />
+        </svg>
+        个人中心
+      </strong>
+      <button type="button" class="studioLang" id="archiveLanguage" lang="en">English</button>
+      <a id="archiveAccount" hidden></a>
+      <button id="archiveBack" type="button" autofocus>← 返回生成器</button>
+    </div>
+    <div class="archiveHero">
+      <svg aria-hidden="true" viewBox="0 0 570 214" fill="none" preserveAspectRatio="xMaxYMax meet">
+        <defs>
+          <linearGradient id="archiveSky" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#102d49" />
+            <stop offset=".58" stop-color="#375780" />
+            <stop offset="1" stop-color="#ff9665" />
+          </linearGradient>
+          <linearGradient id="archiveSea">
+            <stop stop-color="#102d49" />
+            <stop offset="1" stop-color="#1498aa" />
+          </linearGradient>
+          <linearGradient id="archiveHaze">
+            <stop stop-color="#102d49" />
+            <stop offset="1" stop-color="#102d49" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#archiveSky)" d="M0 0h570v176H0z" />
+        <circle cx="289" cy="158" r="46" fill="#ffda60" />
+        <path d="M0 177l133-46 77 30 51-9 50 16 107-33 30 8 51-31 71 21v50H0" fill="#213b60" />
+        <path d="M0 171h570v43H0z" fill="url(#archiveSea)" />
+        <path
+          d="M219 176h104m-93 6h73m-35 8h52m-91 9h47m50-19h26m-143 9h23m-92 14h29m309-7h61"
+          stroke="#ffe7a7"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path d="M406 81L74 51v96z" fill="#ffdc80" fill-opacity=".42" />
+        <path d="M0 0h215v214H0z" fill="url(#archiveHaze)" />
+        <path
+          d="M123 190l-11-10h54l-12 10z"
+          fill="#ff6335"
+          stroke="#102d49"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M137 178v-45l-20 38h20m6 0h16l-16-24z"
+          fill="#fff1d3"
+          stroke="#102d49"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <path d="M407 93l-15 81h54l-17-81z" fill="#fff2cc" />
+        <path d="M402 120l31-13 3 14-37 16zm-6 33 43-18 3 13-49 22z" fill="#ff6034" />
+        <g stroke="#102d49" stroke-width="4" stroke-linejoin="round">
+          <path d="M407 93l-15 81h54l-17-81zM418 45v12" />
+          <path d="M405 71h26v21h-26z" fill="#ffda60" />
+          <path d="M394 72l24-18 24 18z" fill="#ff6034" />
+          <path d="M393 91h50v7h-50z" fill="#ffda60" />
+        </g>
+        <circle cx="418" cy="82" r="8" fill="#fffce6" />
+        <path d="M338 192l35-29 46 5 53-22 34 5 64-24v63z" fill="#102d49" />
+        <path d="M70 215q84-25 157-6t139-3q47-14 99-4t105-4v16z" fill="#102d49" />
+        <path
+          d="M233 20q0 9 8 10-8 0-8 10-1-10-9-10 9-1 9-10M512 55q0 11 10 12-10 0-10 12-1-12-11-12 10-1 11-12M340 95q0 8 7 8-7 0-7 8-1-8-7-8 7 0 7-8"
+          fill="#fff2cc"
+        />
+      </svg>
+      <h1 id="archiveHeading">历史报告</h1>
+      <p>共 <b id="archiveCount">0</b> 份 · 仅保存在当前浏览器</p>
+      <button type="button" id="archivePick" class="archivePrimary">＋ 导入 HTML</button>
+      <input id="archiveImport" type="file" hidden accept=".html,.htm,text/html" multiple />
+    </div>
+    <div role="group" aria-label="按年份筛选" id="archiveYear"></div>
+    <p id="archiveStatus" data-no-i18n role="status"></p>
+    <div id="archiveList"></div>
+    <div id="archiveEmpty" hidden></div>
+    <p class="archiveNote">清除浏览器数据会移除本地报告，请下载备份。仅回看来源可信的文件。</p>
+  </div>
+
+  <template id="archiveCard">
+    <div class="archiveCard">
+      <button type="button" data-action="play">
+        <span class="archiveLabel"
+          ><span class="archiveStamp"></span><span class="archiveTitle" data-no-i18n></span
+        ></span>
+        <span class="archiveTape" aria-hidden="true"><i></i><i></i></span>
+        <span class="archivePlay">回看</span>
+      </button>
+      <div class="archiveActions">
+        <button type="button" data-action="edit">编辑</button>
+        <button type="button" data-action="download">下载</button>
+        <button type="button" data-action="delete">删除</button>
+      </div>
+    </div>
+  </template>
+  <dialog id="archiveEdit" class="archiveBox" aria-labelledby="archiveEditHeading">
+    <h2 id="archiveEditHeading">编辑报告</h2>
+    <p>名称和分类仅用于归档，报告原文保持不变。</p>
+    <label>名称<input id="archiveName" type="text" maxlength="64" required autofocus /></label>
+    <label>年份<input id="archiveEditYear" type="number" min="1000" max="9999" required /></label>
+    <div id="archiveKinds" role="group" aria-label="报告类型"></div>
+    <div id="archivePeriods" role="group" aria-label="选择时期"></div>
+    <p id="archiveEditStatus" role="alert"></p>
+    <div class="archiveBoxButtons">
+      <button type="button" id="archiveCancel">取消</button>
+      <button type="button" id="archiveSave" class="archivePrimary">保存</button>
+    </div>
+  </dialog>
+  <dialog id="archiveDelete" class="archiveBox" aria-labelledby="archiveDeleteHeading">
+    <h2 id="archiveDeleteHeading">删除报告？</h2>
+    <p id="archiveDeleteName" data-no-i18n></p>
+    <p>仅移除当前浏览器中的这份报告，已下载的文件会保留。</p>
+    <p id="archiveDeleteStatus" role="alert"></p>
+    <div class="archiveBoxButtons">
+      <button type="button" id="archiveKeep" autofocus>取消</button>
+      <button type="button" id="archiveConfirmDelete" class="archivePrimary">确认删除</button>
+    </div>
+  </dialog>
+  <dialog id="archivePlayback" aria-labelledby="archivePlaying">
+    <div class="archivePlayerBar">
+      <button id="archiveClosePlayer" type="button" autofocus>← 历史报告</button>
+      <strong data-no-i18n id="archivePlaying"></strong>
+    </div>
+    <div id="archiveScreen"></div>
+  </dialog>
+</dialog>

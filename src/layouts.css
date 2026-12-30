@@ -1,0 +1,497 @@
+/* Cropped views of the coast, a listening desk, a printed ticket and a
+   scrapbook. The timeline reads their actual grid areas after layout. */
+.slide.dusk .story,
+.slide.night .story {
+  grid-column: 1/-1;
+  grid-row: 1/-1;
+  pointer-events: none;
+}
+.dusk .hourset,
+.night #letter {
+  pointer-events: auto;
+}
+.slide:not(.active) :is(.hourset, #letter) {
+  pointer-events: none;
+}
+.slide.dusk .art {
+  position: absolute;
+  width: 57%;
+  height: 65%;
+  right: 4%;
+  top: 2%;
+}
+.slide.dusk .art.edge img {
+  height: 100%;
+  width: 100%;
+  object-position: 50% 57%;
+  box-shadow:
+    0 0 0 calc(0.46 * var(--u)) #102744,
+    0 calc(0.95 * var(--u)) #ffd58e;
+  border-radius: calc(5.6 * var(--u));
+}
+.dusk .story {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  grid-template-rows: auto auto auto 32%;
+  align-items: center;
+  align-content: end;
+  gap: 0;
+  padding: 0 4.8%;
+}
+.dusk .eyebrow {
+  align-self: end;
+}
+.dusk .story h2 {
+  font-size: calc(8.25 * var(--u));
+  margin-block: calc(2.7 * var(--u));
+}
+.dusk .story p {
+  font-size: calc(3.04 * var(--u));
+  align-self: start;
+  padding-bottom: calc(5.5 * var(--u));
+}
+.dusk .story > * {
+  grid-column: 1;
+}
+.dusk .hourset {
+  grid-column: 1/-1;
+  grid-row: 4;
+  margin: 0;
+  width: 100%;
+  align-self: center;
+}
+.dusk #hours {
+  margin: 0.56% 0;
+  height: calc(14.5 * var(--u));
+}
+.dusk #hours button i {
+  width: 81%;
+  border-radius: calc(0.68 * var(--u)) calc(0.68 * var(--u)) 0 0;
+}
+.dusk #hourRead {
+  font-size: calc(2.75 * var(--u));
+}
+.dusk .hourlabel {
+  text-shadow:
+    0 1px 3px #102744,
+    0 0 4px #102744;
+}
+.details .story,
+.night .story {
+  overflow-wrap: anywhere;
+}
+.details .story h2,
+.night .story h2 {
+  max-width: 100%;
+  text-wrap: balance;
+}
+/* Portrait frames look like prints tucked into the same notebook. */
+.slide.details .art {
+  rotate: -3deg;
+}
+.slide.details .art.edge img {
+  rotate: 0deg;
+  width: 85%;
+  height: 86%;
+  border-radius: 1%;
+  border-width: calc(2 * var(--u));
+  box-shadow:
+    0 0 0 calc(0.32 * var(--u)) #102744,
+    0 calc(1.2 * var(--u)) #102744,
+    0 calc(2.8 * var(--u)) calc(3.1 * var(--u)) #10274424;
+}
+.details .art:after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 8%;
+  top: 3%;
+  rotate: -5deg;
+  background: repeating-linear-gradient(90deg, #eea4509e 0 5%, #ffbe4ca6 5% 10%), #ffd471bf;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 17%,
+    100% 30%,
+    99% 58%,
+    100% 75%,
+    98% 88%,
+    100% 100%,
+    0 100%,
+    2% 85%,
+    0 68%,
+    2% 49%,
+    0 30%,
+    2% 16%
+  );
+}
+.details .lineQuote {
+  border-inline-start: calc(0.52 * var(--u)) solid var(--red);
+  padding-inline-start: 0.9em;
+}
+.details .lineQuote + .lineQuote {
+  border-color: var(--blue);
+}
+/* The night photograph reaches outside the book. Its mask lets the stars
+   and the navigation share the same sky without boxing in the text. */
+.slide.night .art {
+  position: absolute;
+  width: 68%;
+  right: 0;
+  height: 100%;
+  top: 0;
+}
+.slide.night .art.edge img {
+  position: absolute;
+  left: 0;
+  width: max(100%, calc(50vw + 18cqw + 1px));
+  height: max(100%, 100dvh);
+  object-position: 56% 40%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  mask-image: linear-gradient(90deg, transparent, black 46%);
+}
+.night .story {
+  padding-inline: 6% 54%;
+}
+.night h2 {
+  letter-spacing: 0.005em;
+}
+.night .story blockquote {
+  padding-inline-start: 1em;
+  border-color: #ffcd55;
+}
+/* The receiver sits between the station title and the tuning controls.
+   Keep its own interactive histogram reachable through the surrounding grid. */
+.slide.channelPage .story {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: 24.5% 51% 24.5%;
+  grid-template-rows: 1fr auto auto 1fr;
+  padding-inline: 3.8%;
+  align-items: center;
+  gap: 3cqh 0;
+  pointer-events: none;
+}
+.slide.channelPage .art {
+  position: absolute;
+  inset: 0 28%;
+  width: 44%;
+  height: 100%;
+}
+.channelPage .eyebrow {
+  grid-area: 2 / 1;
+  align-self: end;
+}
+.channelPage .story #bandTitle {
+  grid-area: 3 / 1;
+  font-size: calc(7.08 * var(--u));
+  align-self: start;
+}
+.channelPage #bandRead {
+  grid-area: 2 / 3;
+  font-size: calc(2.77 * var(--u));
+  align-self: end;
+}
+.channelPage .bandNav:not([hidden]),
+.channelPage .story small {
+  grid-area: 3 / 3;
+  font-size: calc(2.45 * var(--u));
+  align-self: start;
+  gap: calc(1.25 * var(--u));
+}
+#bandRead strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.channelPage .bandNav select {
+  min-width: 0;
+  flex: 1;
+}
+.channelPage .bandNav button {
+  flex-shrink: 0;
+}
+.channelPage.active .bandNav {
+  pointer-events: auto;
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 741px),
+  (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .slide.mixes .art,
+  .slide.lengthPage .art,
+  .slide.details .art {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .slide.mixes .story,
+  .slide.lengthPage .story,
+  .slide.details .story {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mixes .story,
+  .details .story {
+    padding-inline: calc(4.8 * var(--u)) calc(8.6 * var(--u));
+  }
+  .lengthPage .story {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto 1fr;
+    gap: calc(3.9 * var(--u)) calc(5 * var(--u));
+    align-items: center;
+    padding-inline: 2% 7.7%;
+  }
+  .lengthPage .story > * {
+    grid-column: 1;
+  }
+  .lengthPage .story .eyebrow {
+    align-self: end;
+  }
+  .lengthPage #writingNote {
+    align-self: start;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+  .lengthPage #writingHeadline {
+    grid-row: 1/-1;
+    grid-column: 2;
+    writing-mode: vertical-rl;
+    font-size: calc(9.5 * var(--u));
+    line-height: 1.19;
+    letter-spacing: 0.045em;
+    height: 73%;
+    text-wrap: nowrap;
+  }
+  .lengthPage #writingStory {
+    font-size: calc(3.08 * var(--u));
+    padding-block: 1.06em;
+    line-height: 2.02;
+    border-block: calc(0.29 * var(--u)) dashed #10274499;
+  }
+  .details .story {
+    gap: calc(3.95 * var(--u));
+  }
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .slide.dusk .art {
+    width: 92%;
+    height: 42%;
+    top: 32%;
+    right: 4%;
+  }
+  .slide.dusk .art.edge img {
+    width: 100%;
+    height: 100%;
+    object-position: 50% 59%;
+    border-radius: calc(6 * var(--u));
+  }
+  .slide.dusk .story {
+    grid-template-columns: 100%;
+    grid-template-rows: 7% 9% 16% 42% 26%;
+    text-align: center;
+    justify-items: center;
+    align-items: center;
+    padding: 0 6%;
+    gap: 0;
+  }
+  .dusk .story h2 {
+    margin: 0;
+    font-size: min(6.47cqw, 4.3cqh);
+    line-height: 1.22;
+  }
+  .dusk .story h2 br {
+    display: none;
+  }
+  .dusk .story p {
+    padding: 0;
+    align-self: center;
+    line-height: 1.55;
+    font-size: min(3.96cqw, 2.3cqh);
+  }
+  .dusk .eyebrow {
+    align-self: center;
+  }
+  .dusk .story .hourset {
+    grid-row: 5;
+    align-self: center;
+  }
+  .dusk #hours {
+    margin: 1.5% 0;
+    height: min(21cqw, 12cqh);
+  }
+  .dusk #hourRead {
+    font-size: min(3.34cqw, 2.15cqh);
+  }
+  .slide.mixes {
+    grid-template-rows: 56% 44%;
+  }
+  .mixes .art {
+    grid-row: 1;
+  }
+  .mixes .story {
+    grid-row: 2;
+    align-items: center;
+    gap: min(1.6cqh, 3.2cqw);
+  }
+  .mixes .story h2 {
+    font-size: min(6.45cqw, 3.96cqh);
+    text-align: center;
+  }
+  .mixes .story h2 br {
+    display: none;
+  }
+  .mixes .lpquote {
+    text-align: center;
+    margin-inline: 0;
+  }
+  .mixes .lp {
+    width: min(84%, 44cqh);
+  }
+  .slide.channelPage .story {
+    grid-template-columns: 100%;
+    grid-template-rows: 7% 10% 55% 16% 12%;
+    text-align: center;
+    justify-items: center;
+    gap: 0;
+    padding-inline: 4%;
+  }
+  .channelPage .eyebrow {
+    grid-area: 1/1;
+    align-self: center;
+  }
+  .channelPage .story #bandTitle {
+    grid-area: 2/1;
+    align-self: center;
+    font-size: min(7.4cqw, 4.26cqh);
+  }
+  .channelPage #bandTitle br {
+    display: none;
+  }
+  .slide.channelPage .art {
+    inset: 17% 0 auto;
+    width: 100%;
+    height: 55%;
+  }
+  .channelPage .radio {
+    font-size: min(1.05cqw, 0.555cqh);
+  }
+  .channelPage #bandRead {
+    grid-area: 4/1;
+    align-self: center;
+    font-size: min(3.92cqw, 2.37cqh);
+  }
+  .channelPage #bandRead strong {
+    margin-inline: auto;
+  }
+  .channelPage .bandNav:not([hidden]),
+  .channelPage .story small {
+    grid-area: 5/1;
+    font-size: min(3.84cqw, 2.25cqh);
+    gap: 0.9em;
+    align-self: center;
+  }
+  .channelPage .bandNav select {
+    flex: 0 1 auto;
+  }
+  .slide.lengthPage {
+    grid-template-rows: 44% 56%;
+  }
+  .lengthPage .story {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr auto 1fr;
+    gap: min(1.8cqh, 3.36cqw);
+    align-items: center;
+  }
+  .lengthPage .story > * {
+    grid-column: 1;
+  }
+  .lengthPage .story .eyebrow {
+    align-self: end;
+  }
+  .lengthPage #writingNote {
+    align-self: start;
+    line-height: 1.6;
+    max-width: 19em;
+  }
+  .lengthPage #writingStory {
+    line-height: 1.86;
+    font-size: min(3.96cqw, 2.17cqh);
+  }
+  .lengthPage #writingHeadline {
+    grid-column: 2;
+    grid-row: 1/-1;
+    writing-mode: vertical-rl;
+    text-wrap: nowrap;
+    font-size: min(7.35cqw, 4.86cqh);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+  .slide.details {
+    grid-template-rows: 46% 54%;
+  }
+  .details .art {
+    grid-row: 1;
+  }
+  .details .story {
+    grid-row: 2;
+    gap: min(1.9cqh, 3cqw);
+    justify-content: center;
+  }
+  .details .story .lineQuote {
+    line-height: 1.39;
+    font-size: min(3.76cqw, 2.24cqh);
+  }
+  .details .story h2 {
+    font-size: min(7.1cqw, 4.33cqh);
+  }
+  .slide.details .art.edge img {
+    width: min(82%, 46cqh);
+    height: 89%;
+  }
+  .details .art:after {
+    width: min(28%, 17cqh);
+    top: 2%;
+  }
+  .slide.night .art {
+    height: 66%;
+    width: 100%;
+    top: 34%;
+    right: 0;
+  }
+  .slide.night .art.edge img {
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: max(100%, 100vw);
+    height: max(100%, 65dvh);
+    object-position: 50% 54%;
+    mask-image: linear-gradient(180deg, transparent, black 28%);
+  }
+  .night .story {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 4% 6% 0;
+    gap: min(1.82cqh, 3.5cqw);
+  }
+  .night .story h2 {
+    font-size: min(8.4cqw, 5.1cqh);
+  }
+  .night .story h2 br {
+    display: none;
+  }
+  .night .story blockquote {
+    border: none;
+    padding: 0;
+    color: #ffda81;
+  }
+  .night .story p {
+    font-size: min(4.01cqw, 2.29cqh);
+  }
+  .night #letter {
+    margin-top: 0.32em;
+  }
+}

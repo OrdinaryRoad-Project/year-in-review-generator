@@ -1,0 +1,56 @@
+<section id="pressroom" aria-label="装饰年度海报" hidden>
+  <div id="pressBody">
+    <div class="pressStage">
+      <button id="zoomProof" aria-label="放大海报预览" aria-pressed="false">
+        <span aria-hidden="true">正在印制…</span>
+      </button>
+    </div>
+    <div id="pressDesk">
+      <div class="pressHeading">
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#star"/></svg>海报印制所</strong>
+        <button class="returnScene">完成</button>
+      </div>
+      <div id="posterTabs" role="group" aria-label="装饰步骤">
+        <button aria-controls="pressWords" aria-pressed="true">称号</button>
+        <button aria-controls="pressStickers" aria-pressed="false">藏品</button>
+        <button aria-controls="pressPaint" aria-pressed="false">画面</button>
+        <button aria-controls="pressNumbers" aria-pressed="false">数据</button>
+      </div>
+      <div id="pressFields" tabindex="0">
+        <div id="pressWords">
+          <div id="posterTitles" role="group" aria-label="选一个称号"></div>
+          <label>称号<input id="posterTitle" type="text" autocomplete="off" maxlength="8" placeholder="写一个专属称号"></label>
+          <label>短句<input id="posterMotto" type="text" maxlength="20" autocomplete="off" placeholder="想留在海报上的一句话"></label>
+          <label>署名<input id="posterSign" type="text" maxlength="12" autocomplete="off" placeholder="选填昵称，公开分享时可见"></label>
+        </div>
+        <div id="pressStickers" hidden>
+          <div class="pressLabel"><span id="pressCount" aria-live="polite"></span><button id="posterFromShelf">用收藏柜所选</button><button id="posterClear">清空</button></div>
+          <div id="posterRelics" role="group" aria-label="点选或取下藏品，最多三件"></div>
+          <div id="posterLayouts" role="group" aria-label="藏品排版"></div>
+        </div>
+        <div id="pressPaint" hidden>
+          <div class="pressLabel">换一幅插画</div>
+          <div id="posterArts" role="group" aria-label="选择插画"></div>
+          <div class="pressLabel">挑一张色纸</div>
+          <div id="posterThemes" role="group" aria-label="选择色纸"></div>
+          <p class="printCredit">插画由 OpenAI ImageGen 生成，仅供非商用分享。</p>
+        </div>
+        <div id="pressNumbers" hidden>
+          <div class="statGuide"><span id="statHint" role="status"></span><button id="restoreStats">默认三项</button></div>
+          <div id="posterSlots" role="group" aria-label="按点选顺序印上数据，最多三项" aria-describedby="statHint"></div>
+          <p class="printCredit">数据随图分享。日均按活跃日计，Token 为记录值。</p>
+        </div>
+      </div>
+      <div class="pressData">
+        <label><input id="posterStats" type="checkbox" checked>在海报上显示数据</label>
+        <button id="chooseStats" aria-controls="pressNumbers">自选数据 ›</button>
+        <button id="clearStats" hidden>清空选择</button>
+      </div>
+      <div class="pressActions">
+        <button id="posterReset">还原</button>
+        <button id="posterShuffle"><svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="20" height="20" rx="4" fill="#ffce53"/><path stroke-linecap="round" stroke-width="3.6" d="M8.5 8.5h.01M17.5 17.5h.01M13 13h.01M8.5 17.5h.01M17.5 8.5h.01"/></svg>换一套</button>
+        <a role="button" id="posterSave" download="我的{{year}}-年度海报.png" tabindex="0">保存海报</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,295 @@
+/* A shared grid keeps the camera and the paper on the same centre line. */
+.slide.end {
+  grid-template-columns: 31% 38% 31%;
+  grid-template-rows: 100%;
+}
+.end .art {
+  grid-area: 1 / 2;
+  pointer-events: none;
+}
+.end.active .art {
+  z-index: 2;
+}
+.end.active #printCard.landed {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.end.active .art:has(#printCard.landed) {
+  /* Catch the pointer in the cut-away corner, even after the paper lifts. */
+  pointer-events: auto;
+}
+.end .art:has(#printCard.peeling) {
+  cursor: pointer;
+}
+.end .story {
+  --finder-edge: calc(50% - 35cqh);
+  --finder-top: 3%;
+  --finder-bottom: 3%;
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 0;
+  gap: 3.5cqh 0;
+  text-align: center;
+}
+/* The two viewfinder marks sit outside the paper, so the PNG stays clean. */
+.end .story::before,
+.end .story::after {
+  content: '';
+  position: absolute;
+  width: 3.7cqh;
+  height: 3.7cqh;
+  border: 0 solid #fff3d7a8;
+  pointer-events: none;
+}
+.end .story::before {
+  top: var(--finder-top);
+  left: var(--finder-edge);
+  border-width: 0.38cqh 0 0 0.38cqh;
+}
+.end .story::after {
+  bottom: var(--finder-bottom);
+  right: var(--finder-edge);
+  border-width: 0 0.38cqh 0.38cqh 0;
+}
+.end .eyebrow {
+  grid-area: 2 / 1;
+}
+.end .story h2 {
+  grid-area: 3 / 1;
+  font-size: 12cqh;
+  letter-spacing: -0.045em;
+  text-shadow:
+    0 0.065em var(--red),
+    0 0.105em var(--ink);
+}
+.end .story p {
+  grid-area: 4 / 1;
+  font-size: 3.25cqh;
+  font-weight: 610;
+  line-height: 1.68;
+  letter-spacing: 0.025em;
+}
+.end #save {
+  grid-area: 3 / 3;
+  font-size: 3.45cqh;
+  min-height: 2.92em;
+}
+.end #save::after {
+  content: '';
+  position: absolute;
+  width: 1.5em;
+  aspect-ratio: 1;
+  top: -0.9em;
+  right: -0.8em;
+  background: var(--yellow);
+  clip-path: polygon(
+    0 78%,
+    11% 15%,
+    24% 18%,
+    0 78%,
+    20% 80%,
+    65% 12%,
+    78% 23%,
+    20% 80%,
+    33% 97%,
+    91% 62%,
+    96% 76%,
+    33% 97%,
+    20% 80%
+  );
+  pointer-events: none;
+}
+#sideB[hidden],
+.end #restart b {
+  display: none !important;
+}
+.end #flipTape {
+  grid-area: 2 / 3;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  align-self: end;
+  gap: 0.48em;
+  padding: 0.56em 1.05em;
+  border: 0.09em solid currentColor;
+  border-radius: 2em;
+  font-size: 3cqh;
+  color: #ffe197;
+  background: #212343b8;
+  font-weight: 760;
+  white-space: nowrap;
+}
+.end #flipTape:disabled {
+  display: none;
+}
+.end #flipTape svg {
+  width: 1.48em;
+  transform: rotate(-9deg);
+}
+.end #flipTape:is(:hover, :focus-visible) {
+  background: #ffe197;
+  color: #212343;
+}
+/* One fold controls both the cut and the turned corner. On this 2:3 sheet
+   24% across and 16% down are equal. Extend the cut past the drop shadow. */
+@property --paper-fold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: -1.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #printCard.pressed {
+    transform: var(--pressure);
+    box-shadow:
+      0 6px 0 #112855,
+      var(--cast) 38px #11285577;
+  }
+  #printCard.curl {
+    animation: paperCurl 1.95s ease-in-out;
+  }
+}
+#printCard.stillFold {
+  --paper-fold: 0.93;
+}
+#printCard:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 5px;
+}
+.turningPrint #printCard,
+#printCard:is(.curl, .peeling, .stillFold) {
+  --crease: max(var(--paper-fold), var(--peel, -1.25));
+  clip-path: polygon(
+    -40% -30%,
+    130% -30%,
+    130% calc(80% - 16% * var(--crease)),
+    calc(70% - 24% * var(--crease)) 120%,
+    -40% 120%
+  );
+}
+.turningPrint #printCard::before,
+#printCard:is(.curl, .peeling, .stillFold)::before {
+  content: 'B' / '';
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  right: 0;
+  bottom: 0;
+  width: 24%;
+  aspect-ratio: 1;
+  scale: max(0, var(--crease));
+  transform-origin: bottom right;
+  border-radius: 12% 60% 0 10% / 10% 10% 0 58%;
+  background:
+    radial-gradient(circle at 27% 27%, #fb562f 19%, transparent 20%),
+    linear-gradient(135deg, #fff8de 24%, #f9e4ac 38%, #d6a867 46%, #fff1bb 49%);
+  box-shadow: -1cqw -1cqw 2.7cqw #0e234980;
+  color: #fff9e2;
+  font-size: 6.6cqw;
+  font-weight: 900;
+  line-height: 13cqw;
+  text-align: left;
+  text-indent: 4.1cqw;
+}
+@keyframes paperCurl {
+  0%,
+  100% {
+    --paper-fold: -1.25;
+  }
+  12%,
+  89% {
+    --paper-fold: 0;
+  }
+  36%,
+  56% {
+    --paper-fold: 1;
+  }
+  64% {
+    --paper-fold: 0.89;
+  }
+  71% {
+    --paper-fold: 0.93;
+  }
+}
+.end #restart {
+  grid-area: 4 / 3;
+  align-self: start;
+  padding: 0.18em 0.15em;
+  font-size: 2.8cqh;
+}
+.end #restart:hover {
+  color: var(--yellow);
+}
+
+/* In portrait the caption and controls sit below the print. The upper and
+   lower copy share the outer grid, leaving a measured lane for the camera. */
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .slide.end {
+    grid-template-columns: 100%;
+    grid-template-rows: 15% 61% 24%;
+  }
+  .end .art {
+    grid-area: 2 / 1;
+  }
+  .end #printCard {
+    width: min(76cqw, 36.75cqh);
+    margin: 0;
+  }
+  .end .story {
+    --finder-edge: calc(50% - min(42cqw, 21.5cqh));
+    --finder-top: 15.5%;
+    --finder-bottom: 24.5%;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    grid-template-rows: 5% 10% 61% 13% 11%;
+    gap: 0 2.6cqw;
+  }
+  .end .eyebrow {
+    grid-area: 1 / 1 / 2 / -1;
+    font-size: min(3.4cqw, 2.24cqh);
+    align-self: end;
+  }
+  .end .story h2 {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: min(11cqw, 6.7cqh);
+    transform: rotate(-2deg);
+  }
+  .end .story p {
+    grid-area: 4 / 1 / 5 / -1;
+    font-size: min(4cqw, 2.55cqh);
+    line-height: 1.46;
+    letter-spacing: 0.035em;
+  }
+  .end #save {
+    grid-area: 5 / 2;
+    font-size: min(4.1cqw, 2.65cqh);
+  }
+  .end #save::after {
+    display: none;
+  }
+  .end #flipTape {
+    grid-area: 5 / 3;
+    align-self: center;
+    font-size: min(3.72cqw, 2.45cqh);
+    padding: 0.65em 0.78em;
+  }
+  .end .story #restart span {
+    display: none;
+  }
+  .end .story #restart b {
+    display: inline !important;
+    margin-right: 0.2em;
+  }
+  .end .story #restart {
+    grid-area: 5 / 4;
+    display: inline-flex;
+    position: static;
+    align-self: center;
+    font-size: min(3.5cqw, 2.5cqh);
+    padding-block: 0.65em;
+    text-decoration: underline;
+    text-underline-offset: 0.34em;
+  }
+}

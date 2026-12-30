@@ -1,0 +1,169 @@
+/* Story links stay on the original instrument, leaving the center of the footer for the main route. */
+#storyReturn[hidden],
+#keepMemory[hidden],
+.storyCue[hidden],
+header.onStoryPath .brand {
+  display: none !important;
+}
+#storyReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  white-space: nowrap;
+  font-size: clamp(12px, 2.65vw, 16px);
+  border: 1px solid currentColor;
+  border-radius: 2em;
+  padding: 0.46em 0.8em;
+  font-weight: 800;
+}
+@media (max-width: 365px) {
+  #storyReturn {
+    padding: 0.54em 0.42em;
+    font-size: 11px;
+  }
+}
+.storyCue,
+.memoryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-bottom: 1px dashed currentColor;
+  padding: 0.22em 0.12em;
+}
+.storyCue:hover,
+.memoryLink:hover {
+  border-bottom-style: solid;
+}
+#playlistCue {
+  color: #0d3975;
+  margin-top: 0.8em;
+  font-size: calc(2.72 * var(--u));
+}
+#roleCue {
+  color: #ffdb82;
+  margin: 0.24em 0 0;
+  font-size: clamp(11px, min(3.4cqw, 2.18cqh), 19px);
+}
+#bandEcho {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #ffe397;
+  margin-top: 0.32em;
+  text-wrap: balance;
+}
+#toLetter {
+  color: #ffe295;
+  font-size: 1.05em;
+}
+#monthPrompt[hidden] {
+  display: none;
+}
+#bandCue {
+  pointer-events: auto;
+  color: #ffe08b;
+  margin-left: 0.52em;
+}
+.monthsPage .micro:has(#keepMemory:not([hidden]))::before,
+.monthsPage .micro:has(#keepMemory:not([hidden]))::after {
+  display: none;
+}
+#keepMemory {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffc76a;
+  border-radius: 2em;
+  padding: 0.4em 0.86em;
+  color: #ffdb83;
+  gap: 0.32em;
+  font-size: 1.05em;
+  line-height: 1.4;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#keepMemory svg {
+  width: 1.24em;
+  height: 1.24em;
+}
+#keepMemory[aria-pressed='true'] {
+  --key-face: #ffd569;
+  color: #142a53;
+}
+.months button.hasMemory span::before {
+  content: '✦';
+  color: #ffd660;
+  position: absolute;
+  translate: -105% 0;
+}
+#post #savedMemory {
+  position: relative;
+  font-size: clamp(14px, 3.9cqw, 18px);
+  padding: 1.1em 1.32em;
+  margin: 1.75em 0;
+  color: #20395c;
+  box-shadow: 0 0.25em 0.42em #4d310f29;
+  background: linear-gradient(122deg, #ffe094, #ffedb9);
+  transform: rotate(-1.7deg);
+  line-height: 1.7;
+}
+#savedMemory::before {
+  content: '';
+  position: absolute;
+  left: 78%;
+  top: -0.71em;
+  width: 0.62em;
+  height: 1.8em;
+  border: 0.15em solid #23509b;
+  border-radius: 1em;
+  transform: rotate(12deg);
+}
+#savedMemory strong {
+  display: block;
+  color: #944126;
+  font-size: 0.87em;
+  letter-spacing: 0.12em;
+}
+#savedMemory q {
+  display: block;
+  margin: 0.33em 0;
+  font-weight: 700;
+}
+#post .memoryLink {
+  display: block;
+  color: #16468c;
+  font-size: clamp(12px, 3.24cqw, 16px);
+}
+#post blockquote + .memoryLink {
+  margin: -1.45em 0 1.65em 1.88em;
+}
+#post blockquote[data-kept] {
+  background: linear-gradient(transparent 60%, #ffd6658c 60%);
+  width: fit-content;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  #playlistCue {
+    align-self: center;
+    font-size: min(3.6cqw, 2.25cqh);
+  }
+  #keepMemory {
+    font-size: min(3.15cqw, 2cqh);
+  }
+  .monthsPage .micro:has(#keepMemory:not([hidden])) {
+    font-size: min(3.2cqw, 2.05cqh);
+    gap: 0.85em;
+  }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  #roleCue {
+    font-size: 10px;
+    padding-block: 0.06em;
+  }
+  #playlistCue {
+    margin-top: 0.35em;
+  }
+}

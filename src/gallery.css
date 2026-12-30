@@ -1,0 +1,1264 @@
+.observatory,
+.portStars,
+.portSky {
+  position: absolute;
+  inset: 0;
+}
+.observatory {
+  background: radial-gradient(
+    ellipse at 52% 156%,
+    #90d7bd 0%,
+    #117f87 30%,
+    #164679 53%,
+    #132d5a 68%,
+    #091a3a 100%
+  );
+}
+.portSky {
+  background:
+    radial-gradient(ellipse at 50% 47%, #1da3bb4d, transparent 52%),
+    linear-gradient(transparent 73%, #081e4d4d);
+}
+.portStars {
+  transform-origin: 50% 50%;
+}
+.galleryPane {
+  position: absolute;
+  inset: max(8.4dvh, 48px) 0 max(9dvh, 54px);
+  margin: auto;
+  width: min(95%, 1400px);
+  max-height: 1050px;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  container-type: size;
+  text-align: center;
+  perspective: 1200px;
+}
+.galleryPane * {
+  margin: 0;
+}
+.vaultCaption small,
+.inscription small {
+  display: block;
+  font-weight: 680;
+  color: #ffe3a3;
+  font-size: clamp(11px, 1.95cqh, 18px);
+  line-height: 1.55;
+  letter-spacing: 0.19em;
+}
+.vaultCaption h2 {
+  font-size: min(8.7cqh, 10.3cqw);
+  letter-spacing: 0.05em;
+  font-weight: 950;
+  line-height: 1.24;
+  color: #fff4d6;
+  text-shadow:
+    0 0.055em #b44130,
+    0 0.1em #071d3d;
+  margin: 0.075em 0 0.2em;
+}
+.vaultCaption p,
+.dialRead p,
+.inscription p {
+  font-size: clamp(13px, min(2.62cqh, 2.25cqw), 24px);
+  font-weight: 570;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.vaultCaption p {
+  color: #d9f8f3;
+}
+#bearing {
+  grid-template-rows: 23% 57% 20%;
+}
+#gallery [hidden] {
+  display: none !important;
+}
+#bearing .vaultCaption {
+  width: 100%;
+}
+.typeTools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8em;
+  font-size: clamp(12px, 2.1cqh, 19px);
+  font-weight: 700;
+}
+.typeTools button,
+.typeTools select,
+#chooseType {
+  font: inherit;
+  border: 1px solid #eec2718c;
+  border-radius: 1.2em;
+  background: #103b64;
+  color: #ffefc7;
+  line-height: 1.45;
+  padding: 0.26em 0.87em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.typeTools select {
+  color: #192d4b;
+  background: #ffda88;
+  width: auto;
+  min-width: 6.6em;
+  height: 2.18em;
+}
+#clearType,
+#clearRole {
+  border-color: transparent;
+  padding: 0.28em 0.15em;
+  background: none;
+}
+#clearType:disabled,
+#clearRole:disabled {
+  opacity: 0.53;
+}
+.typeTools button[aria-pressed='true'] {
+  background: #ffda88;
+  color: #122942;
+  box-shadow: 0 0.14em #ac672d;
+}
+#traitName.longTitle {
+  font-size: min(7.4cqh, 8.15cqw);
+  letter-spacing: 0.025em;
+}
+#traitName.extraLong {
+  font-size: min(7cqh, 6.5cqw);
+}
+#typeEditor,
+#roleEditor {
+  margin-top: 0.56em;
+}
+#roleSelect {
+  max-width: 68cqw;
+}
+#roleChoices button {
+  display: grid;
+  justify-items: center;
+  gap: 0.34em;
+  justify-self: end;
+  align-self: end;
+  min-width: 7.2em;
+  max-width: 100%;
+  padding: 0.48em 0.24em;
+  font-size: min(2.86cqh, 2.27cqw);
+  font-weight: 700;
+  color: #c6e4ea;
+  line-height: 1.3;
+  border-block: 1px solid #8ec5d150;
+  text-wrap: balance;
+}
+#roleChoices button:nth-child(even) {
+  grid-column: 3;
+  justify-self: start;
+}
+#roleChoices button:nth-child(n + 3) {
+  align-self: start;
+}
+#roleChoices b {
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  color: #a9d3df;
+}
+#roleChoices button[aria-pressed='true'] {
+  color: #fff6d5;
+  border-color: #ffd780;
+  background: linear-gradient(90deg, transparent, #d16b3f47, transparent);
+}
+#roleChoices button[aria-pressed='true'] b {
+  color: #ffcf74;
+}
+#typePairs > div {
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+  align-self: end;
+  margin-right: 1.8cqh;
+  font-size: min(3.15cqh, 2.5cqw);
+  border-block: 1px solid #ffdc924a;
+  gap: 0.25em;
+  padding: 0.3em 0;
+}
+#typePairs > div:nth-child(even) {
+  grid-column: 3;
+  justify-self: start;
+  margin: 0 0 0 1.8cqh;
+}
+#typePairs > div:nth-child(n + 3) {
+  align-self: start;
+}
+#typePairs > div.pointed {
+  border-color: #ffce69;
+}
+#typePairs button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8em;
+  min-width: 6.1em;
+  line-height: 1.4;
+  color: #c1e3ea;
+  font-weight: 730;
+  padding: 0.25em 0.55em;
+}
+#typePairs button b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1.68em;
+  height: 1.68em;
+  border: 1px solid #83b8cc;
+  font:
+    italic 850 1em/1 Georgia,
+    serif;
+}
+#typePairs button[aria-pressed='true'] {
+  color: #ffe6a8;
+  background: linear-gradient(90deg, transparent, #efb85529, transparent);
+}
+#typePairs button[aria-pressed='true'] b {
+  background: #ffcf70;
+  color: #132b4d;
+  border-color: #fff3d5;
+  box-shadow: 0 0.14em 0 #ac672d;
+}
+#traitProof {
+  max-width: min(54em, 88cqw);
+  margin: auto;
+  line-height: 1.52;
+}
+#chooseType {
+  font-size: 0.93em;
+}
+#traitName {
+  letter-spacing: 0.065em;
+  margin: 0.04em 0 0.12em;
+}
+#starDial span {
+  white-space: nowrap;
+}
+#bearing #bearings button {
+  font-size: min(2.85cqh, 2.4cqw);
+}
+#bearing #bearings b {
+  font-size: 0.88em;
+}
+@container (aspect-ratio < 1.28) {
+  #bearing .typeTools {
+    gap: min(2.4cqw, 1.6cqh);
+    font-size: clamp(11px, min(3.55cqw, 2.1cqh), 18px);
+  }
+  #bearing .typeTools button:not(#clearType, #clearRole),
+  #typeSelect {
+    padding: 0.37em 0.64em;
+  }
+  #bearing #roleChoices {
+    grid-template-columns: repeat(auto-fit, minmax(22%, 1fr));
+    gap: 0.7cqw;
+  }
+  #roleChoices button:nth-child(n) {
+    grid-column: auto;
+    min-width: 0;
+    justify-self: stretch;
+    align-self: stretch;
+    align-content: center;
+    font-size: clamp(11px, min(3.45cqw, 2.33cqh), 19px);
+    padding: 0.54em 0.05em;
+  }
+  #bearing #typePairs > div:nth-child(n) {
+    grid-column: auto;
+    justify-self: stretch;
+    align-self: stretch;
+    text-align: center;
+    margin: 0;
+    align-items: center;
+    gap: 0.25em;
+    font-size: min(4.1cqw, 2.48cqh);
+  }
+  #typePairs button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    gap: 0.28em;
+    padding: 0.3em 0.12em;
+    min-height: 2.48em;
+  }
+  #typePairs button b {
+    font-size: 0.9em;
+  }
+  #traitProof {
+    max-width: 96cqw;
+    font-size: clamp(12px, min(3.7cqw, 2.35cqh), 21px);
+  }
+  #bearing #starDial {
+    width: min(70cqw, 39cqh);
+  }
+  #bearing #bearings button {
+    font-size: min(3.62cqw, 2.1cqh);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #bearing .typeTools {
+    font-size: 10px;
+  }
+  #bearing #traitName {
+    font-size: 6.4cqh;
+    margin: 0;
+  }
+  #bearing .vaultCaption small {
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  #bearing .typeTools select {
+    height: 1.9em;
+    padding: 0 0.66em;
+  }
+  #typePairs > div {
+    font-size: min(3.6cqh, 2.25cqw);
+  }
+}
+.instrument {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(93cqw, 125cqh);
+  height: 100%;
+}
+#starDial {
+  position: relative;
+  display: block;
+  padding: 0;
+  aspect-ratio: 1;
+  line-height: 0;
+  border-radius: 50%;
+  width: min(56cqh, 46cqw);
+  filter: drop-shadow(0 1.4cqh 1.2cqh #00052e55);
+}
+#starDial span {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 0.36em;
+  background: #102c51;
+  box-shadow:
+    0 0.12em #80412c,
+    inset 0 0 0 0.09em #ffe19b;
+  border: 0.12em solid #e2a461;
+  color: #fff0c9;
+  padding: 0.18em 0.66em 0.14em 0.92em;
+  font-size: min(3cqh, 2.55cqw);
+  line-height: 1.25;
+  font-weight: 870;
+  letter-spacing: 0.26em;
+}
+#compassMarks,
+#dialNeedle {
+  transform-origin: 200px 200px;
+}
+.dialBoat {
+  transform-origin: 249px 268px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #dialNeedle {
+    transition: transform 0.83s cubic-bezier(0.26, 1.48, 0.49, 0.97);
+  }
+  .dialBoat {
+    animation: sailing 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes sailing {
+    0% {
+      transform: rotate(-3deg) translateY(1px);
+    }
+    50% {
+      transform: rotate(2deg) translateY(-5px);
+    }
+    100% {
+      transform: rotate(-2deg) translateY(2px);
+    }
+  }
+}
+#dialOptions {
+  position: absolute;
+  inset: 0;
+}
+#bearings,
+#typePairs,
+#roleChoices {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr min(58cqh, 46cqw) 1fr;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  gap: 8% 0;
+}
+#bearings button {
+  font-size: min(3.28cqh, 2.7cqw);
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+  text-align: left;
+  line-height: 1.32;
+  font-weight: 850;
+  min-width: 6.75em;
+  padding: 0.4em 0.32em 0.42em 0.4em;
+  border-block: 1px solid #ffdc924a;
+  color: #fff0c9;
+}
+#bearings button:nth-child(even) {
+  grid-column: 3;
+  justify-self: start;
+}
+#bearings button:nth-child(n + 3) {
+  align-self: start;
+}
+#bearings button small {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #9ad7da;
+}
+#bearings button b {
+  font:
+    italic 850 1.12em/1 Georgia,
+    serif;
+  width: 1.62em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0.06em solid #cba771;
+  background-color: #103565;
+}
+#bearings button[aria-pressed='true'] {
+  border-color: #ffcd72;
+  background: linear-gradient(90deg, transparent, #fcbd672b, transparent);
+}
+#bearings button[aria-pressed='true'] b {
+  background: #ffcf6b;
+  color: #112849;
+  border-color: #fff1c4;
+  box-shadow: 0 0 1em #ffcd7838;
+}
+.dialRead {
+  max-width: 95%;
+  align-self: center;
+}
+.dialRead p {
+  font-weight: 730;
+}
+#cabinet {
+  grid-template-rows: 17% 69% 14%;
+}
+#cabinet h2 {
+  font-size: min(7.35cqh, 9.6cqw);
+}
+.galleryCase {
+  width: min(95cqw, 116cqh);
+  height: 100%;
+  display: grid;
+  grid-template-rows: 51% 49%;
+  justify-items: center;
+  align-items: center;
+}
+.showpiece {
+  position: relative;
+  width: min(100%, 89cqh);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5cqh;
+  height: 100%;
+  text-align: left;
+}
+.glassArch {
+  height: 95%;
+  aspect-ratio: 1.11;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #f3df9944, transparent 69%),
+    linear-gradient(150deg, #99e6e332, #0e376636 52%, #1130599c);
+  border-radius: 49% 49% 17% 17%/55% 55% 10% 10%;
+  border: 2px solid #f2d292;
+}
+/* Keep the aperture stationary while both exhibits and their shadows travel.
+   The wooden foot extends beyond the glass, so only the inner pane clips. */
+.glassPane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.glassPane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    inset 0 0 0 4px #1a3454,
+    inset 0 0 0 5px #f2d292b0,
+    inset 0 0 39px #83d9e44d;
+}
+.glassArch::before,
+.glassArch::after {
+  z-index: 1;
+  pointer-events: none;
+}
+.glassArch::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  top: 7%;
+  width: 80%;
+  height: 70%;
+  border-top: 0.42cqh solid #fff4ce7a;
+  border-radius: 50%;
+  transform: rotate(-27deg);
+}
+.glassArch::after {
+  position: absolute;
+  content: '';
+  width: 104%;
+  height: 9%;
+  bottom: -1%;
+  border-radius: 20%/50%;
+  box-shadow:
+    0 0.75cqh 0 #662e23,
+    0 1.3cqh 0 #0a1c36;
+  background: linear-gradient(#ffe2a1 0 31%, #dc8938 45%, #9e462e 67%, #ffa245 68%, #d17730 90%);
+}
+#heroRelic {
+  width: 87%;
+  z-index: 0;
+  filter: drop-shadow(0 0.6cqh 0.4cqh #05142c88);
+}
+.inscription {
+  width: 47%;
+}
+.inscription h3 {
+  color: #ffda7a;
+  font-size: min(5.7cqh, 4cqw);
+  letter-spacing: 0.05em;
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0.18em 0;
+}
+.inscription small {
+  letter-spacing: 0.08em;
+  color: #b0e9df;
+}
+#locker {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.7%;
+  width: 100%;
+  height: 85%;
+  padding: 0 1.4% 2.15cqh;
+  position: relative;
+  perspective: 900px;
+}
+#locker::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.25cqh;
+  background: linear-gradient(#ffe2a1, #f5b75b 32%, #6c3b29 35%, #a96034 76%, #884520 85%, #c3723b);
+  border: 2px solid #0d2239;
+  box-shadow: 0 0.8cqh 1.5cqh #0d1c3990;
+  border-radius: 1.75cqh;
+}
+#locker button {
+  flex: 1;
+  max-width: 16.5cqh;
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: 100%;
+  transform-origin: center bottom;
+  min-width: 0;
+  background: linear-gradient(#98ecf90f, #0a2b5057);
+  border: 1px solid #f2d3935e;
+  border-bottom: 0;
+  border-radius: 100% 100% 0 0/62% 62% 0 0;
+}
+#locker button[aria-pressed='true'] {
+  background: radial-gradient(ellipse at 50% 60%, #ffc95e99, #ffb15515 85%);
+  border-color: #ffdb94;
+  box-shadow: 0 -1cqh 4cqh #ffdb941c;
+}
+#locker span {
+  position: relative;
+  text-align: center;
+  color: #e8fdff;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  font-size: clamp(11px, min(1.84cqh, 1.5cqw), 18px);
+  padding: 0.28em 0 0.66em;
+}
+#locker button[aria-pressed='true'] span {
+  color: #ffe896;
+}
+#locker svg {
+  width: 94%;
+  max-height: 65%;
+  align-self: end;
+  margin: auto;
+  position: absolute;
+  inset: 0 0 20%;
+}
+.cabinetKeys {
+  display: flex;
+  gap: 3cqh;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(13px, 2.3cqh, 21px);
+  font-weight: 700;
+}
+.cabinetKeys button {
+  padding: 0.45em 0.2em;
+  border-bottom: 1px dashed #fff4d899;
+}
+#saveShelf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46em;
+  --key-face: #ffe498;
+  color: #162848;
+  padding: 0.66em 1.33em;
+  font-weight: 850;
+  border-radius: 9em;
+}
+@container (aspect-ratio < 1.28) {
+  #bearing .vaultCaption {
+    width: 94%;
+  }
+  .vaultCaption h2 {
+    font-size: min(11cqw, 7cqh);
+  }
+  .vaultCaption p,
+  .dialRead p,
+  .inscription p {
+    font-size: clamp(13px, min(4.1cqw, 2.55cqh), 21px);
+  }
+  .instrument {
+    width: 100%;
+    height: 100%;
+    align-content: center;
+    gap: 1.5cqh;
+  }
+  #starDial {
+    width: min(77cqw, 41cqh);
+  }
+  #starDial span {
+    font-size: min(4cqw, 2.3cqh);
+  }
+  #dialOptions {
+    position: static;
+    width: min(99cqw, 74cqh);
+  }
+  #bearings,
+  #typePairs,
+  #roleChoices {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 0;
+    align-items: stretch;
+  }
+  #bearings button,
+  #bearings button:nth-child(even),
+  #bearings button:nth-child(n + 3) {
+    grid-column: auto;
+    justify-self: stretch;
+    align-self: stretch;
+    text-align: center;
+    min-width: 0;
+    padding: 0.56em 0.05em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.34em;
+    font-size: min(4.1cqw, 2.3cqh);
+  }
+  #bearings button b {
+    font-size: 1em;
+  }
+  #bearings button small {
+    font-size: 0.74em;
+    letter-spacing: 0;
+  }
+  #cabinet h2 {
+    font-size: min(8.6cqw, 6cqh);
+  }
+  .galleryCase {
+    width: min(96cqw, 73cqh);
+    grid-template-rows: 40% 60%;
+  }
+  .showpiece {
+    width: 98%;
+    gap: 4cqw;
+  }
+  .glassArch {
+    height: auto;
+    width: min(39cqw, 24cqh);
+  }
+  .inscription {
+    flex: 1;
+  }
+  .inscription small {
+    font-size: clamp(10px, min(3.2cqw, 1.8cqh), 16px);
+  }
+  .inscription h3 {
+    font-size: min(6.1cqw, 4.1cqh);
+  }
+  .inscription p {
+    font-size: clamp(12px, min(3.56cqw, 2.38cqh), 18px);
+  }
+  #locker {
+    height: 94%;
+    gap: 2.3cqh 1.7%;
+    flex-wrap: wrap;
+    align-content: center;
+    padding: 0;
+  }
+  #locker button {
+    height: 44%;
+    flex: 0 0 calc(97% / var(--row) - 1.6%);
+    max-width: 17cqh;
+  }
+  #locker:before {
+    bottom: -0.4cqh;
+    box-shadow:
+      0 -19.2cqh 0 -2px #ce8040,
+      0 -19cqh 0 #182d46,
+      0 0.8cqh 1cqh #12213891;
+    height: 1.45cqh;
+  }
+  #locker span {
+    font-size: clamp(10px, min(3.25cqw, 1.85cqh), 17px);
+    padding-bottom: 0.65em;
+  }
+  #locker svg {
+    width: 92%;
+    bottom: 23%;
+    max-height: 67%;
+  }
+  .cabinetKeys {
+    gap: min(2.8cqw, 2.4cqh);
+    font-size: clamp(12px, min(3.52cqw, 2.5cqh), 19px);
+  }
+  #saveShelf {
+    padding: 0.74em 1em;
+    gap: 0.3em;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .galleryPane {
+    inset: 42px 0 44px;
+  }
+  .vaultCaption small,
+  .inscription small {
+    font-size: 10px;
+  }
+  .vaultCaption h2 {
+    font-size: 7.2cqh;
+    margin: 0;
+  }
+  .vaultCaption p,
+  .dialRead p,
+  .inscription p {
+    font-size: clamp(10px, 3.2cqh, 14px);
+  }
+  #locker span {
+    font-size: clamp(9px, 2.5cqh, 12px);
+  }
+  .cabinetKeys {
+    font-size: 11px;
+  }
+  #saveShelf {
+    padding: 0.41em 0.91em;
+  }
+}
+
+.actions button[hidden] {
+  display: none;
+}
+/* Reserve the final position as the cabinet flies in, without a hit target. */
+#cabinKey.docking[hidden] {
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+#pocket {
+  display: block;
+  width: 2.1em;
+}
+#pocket svg {
+  width: 100%;
+  height: auto;
+}
+#cabinKey {
+  gap: 0.2em;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .actions {
+    gap: 10px;
+  }
+  #music #mtext,
+  .brand b,
+  .brand span {
+    display: none;
+  }
+  #music {
+    min-width: 35px;
+    padding: 0 8px;
+  }
+  #cabinKey {
+    font-size: 12px;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 365px) {
+  #cabinKey span {
+    display: none;
+  }
+  .actions {
+    gap: 6px;
+  }
+  #cabinKey {
+    width: 32px;
+  }
+}
+#gallery[hidden],
+.insetActive:not(.slidingInset) #gallery:not(.overInset) {
+  display: none;
+}
+#gallery.overInset {
+  z-index: 4;
+}
+#player.insetActive:has(#gallery.overInset) .actions {
+  color: #fff4d4;
+}
+#gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--cream);
+  background: transparent;
+  /* Focus on the moving dial must not scroll the whole exhibit. */
+  overflow: clip;
+}
+#gallery:not([inert]) .galleryPane:not([inert]) :is(button, a, input, label, select) {
+  pointer-events: auto;
+}
+#player.atPort:not(.insetActive) :is(footer, .footnav, #info, #hint),
+#player.atPort:not(.insetActive, .leavingPort) :is(header, .brand, .actions) {
+  color: #fff4d4 !important;
+}
+#player.atPort.leavingPort:not(.insetActive) :is(header, .brand, .actions) {
+  color: #102744 !important;
+}
+#starDial:focus-visible {
+  outline: 3px dashed #ffdd84;
+  outline-offset: 0.4em;
+}
+#bearing {
+  z-index: 1;
+}
+#pocket svg {
+  display: block;
+}
+#locker:before {
+  pointer-events: none;
+}
+#editCard {
+  transition:
+    background-color 220ms,
+    color 220ms;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.28em 0.95em;
+  letter-spacing: 0.08em;
+  color: #fff8d9;
+  border: 1px solid #ffd9969c;
+  border-radius: 2em;
+  background: #ffd99617;
+}
+#editCard::before {
+  content: '';
+  width: 0.34em;
+  height: 0.83em;
+  background: currentColor;
+  transform: rotate(42deg);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+#editCard[aria-expanded='true'] {
+  background: #ffde88;
+  color: #142548;
+}
+#player:has(#cabinet.editing) #hint {
+  visibility: hidden;
+}
+#cabinet.editing .galleryCase {
+  position: relative;
+  width: min(96cqw, 121cqh);
+  grid-template-rows: 46% 54%;
+}
+#cabinet.editing .showpiece {
+  position: static;
+}
+#cardTools {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 39% 55%;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(12px, min(4.3cqw, 2.3cqh), 20px);
+  font-weight: 600;
+}
+#cardZoom {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 43cqh);
+  aspect-ratio: 2/3;
+  cursor: zoom-in;
+  border-radius: 0.55em;
+  background: #fff0d2;
+  box-shadow:
+    0 0.45em #091c3e,
+    0 1.2em 2.4em #071b3966;
+}
+#proofCard {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+#cardZoom span {
+  position: absolute;
+  top: -0.68em;
+  right: -0.55em;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(11px, 1.85cqh, 16px);
+  color: var(--ink);
+  background: #ffdf87;
+  border: var(--line);
+  border-radius: 2em;
+  box-shadow: 0 0.15em var(--ink);
+  padding: 0.33em 0.75em;
+  font-weight: 800;
+}
+#cardZoom svg,
+#cardViewer svg {
+  width: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #cardZoom {
+    transition:
+      translate 220ms,
+      rotate 220ms;
+  }
+  #cardZoom:hover {
+    translate: 0 -1%;
+    rotate: -1deg;
+  }
+}
+html:has(#cardViewer[open]) {
+  overflow: hidden;
+}
+#cardViewer {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  width: min(91vw, 60dvh);
+  aspect-ratio: 2/3;
+  cursor: zoom-out;
+  touch-action: pinch-zoom;
+}
+#cardViewer::backdrop {
+  background: #04132dde;
+  touch-action: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cardViewer[open]::backdrop {
+    transition: opacity 360ms ease-out;
+  }
+  #cardViewer[open] button {
+    transition:
+      opacity 180ms 150ms,
+      scale 250ms 150ms;
+  }
+  @starting-style {
+    #cardViewer[open]::backdrop,
+    #cardViewer[open] button {
+      opacity: 0;
+    }
+    #cardViewer[open] button {
+      scale: 0.7;
+    }
+  }
+  #cardViewer.closing::backdrop {
+    opacity: 0;
+    transition: opacity 300ms ease-in;
+  }
+  #cardViewer.closing button {
+    opacity: 0;
+    scale: 0.7;
+    transition:
+      opacity 120ms,
+      scale 160ms;
+  }
+}
+#cardViewer img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2/3;
+  border-radius: 0.55em;
+  box-shadow: 0 1.4em 4em #0008;
+}
+#cardViewer button {
+  position: absolute;
+  top: max(-2.5dvh, -16px);
+  right: max(-3vw, -18px);
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--cream);
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: 0 3px var(--ink);
+}
+.cardFields {
+  display: grid;
+  gap: 0.4em;
+  align-content: center;
+  align-self: start;
+  height: 46%;
+}
+#cardTools label {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  line-height: 1.75;
+  cursor: pointer;
+}
+#cardTitle {
+  display: block;
+  border: 0;
+  border-radius: 0.35em;
+  background: #fff4d4;
+  color: #0a2344;
+  font: inherit;
+  font-size: max(16px, 1em);
+  width: 100%;
+  min-width: 0;
+  padding: 0.26em 0.6em;
+  margin: 0.16em 0 0.3em;
+  user-select: text;
+}
+.printOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.76em;
+}
+#cardTools .printOptions label {
+  gap: 0.24em;
+}
+.printOptions input {
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: #ffd571;
+}
+#selectionNote {
+  line-height: 1.6;
+  color: #ffdf95;
+  display: block;
+}
+#cabinet.editing :is(.glassArch, .inscription) {
+  visibility: hidden;
+}
+#cabinet.editing #locker {
+  justify-self: end;
+  width: 55%;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--row), minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: 94%;
+  gap: 1.25cqh;
+}
+#cabinet.editing #locker::before {
+  display: none;
+}
+#cabinet.editing #locker button {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  border-radius: 1.6cqh;
+  border-bottom: 2px solid #f2d3935e;
+}
+#cabinet.editing #locker button[aria-pressed='true'] {
+  border-color: #ffdb94;
+}
+#cabinet.editing #locker span {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(9px, min(1.68cqh, 1.42cqw), 16px);
+  padding-bottom: 0.35em;
+}
+#cabinet.editing #locker svg {
+  bottom: 24%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cabinet.editing #locker button {
+    transition:
+      filter 180ms,
+      opacity 180ms,
+      border-color 180ms;
+  }
+  #cabinet.editing #locker [aria-pressed='true']::after {
+    animation: checkRelic 230ms cubic-bezier(0.2, 0.8, 0.4, 1.4);
+  }
+  @keyframes checkRelic {
+    from {
+      scale: 0.5;
+      opacity: 0;
+    }
+  }
+}
+#cabinet.editing #locker [aria-pressed='false'] {
+  filter: grayscale(1);
+  opacity: 0.55 !important;
+}
+#cabinet.editing #locker [aria-pressed='true']::after {
+  content: '✓';
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 3%;
+  border-radius: 50%;
+  padding: 0.1em 0.3em;
+  color: #0d2344;
+  background: #ffde87;
+  font-size: clamp(11px, 1.75cqh, 20px);
+  line-height: 1.23;
+  font-weight: bold;
+}
+@container (aspect-ratio < 1.28) {
+  #cabinet.editing .galleryCase {
+    width: min(96cqw, 80cqh);
+    grid-template-rows: 57% 43%;
+  }
+  #cabinet.editing .showpiece {
+    position: relative;
+    width: 100%;
+  }
+  #cardTools {
+    grid-template-columns: 46% 48%;
+    font-size: clamp(12px, min(3.92cqw, 2.45cqh), 19px);
+  }
+  #cardZoom {
+    width: min(100%, 24.8cqh);
+  }
+  .cardFields {
+    height: 100%;
+    gap: 0.15em;
+  }
+  #cabinet.editing #locker {
+    width: 100%;
+    gap: 1cqh 1.6%;
+  }
+  #cabinet.editing #locker span {
+    font-size: clamp(9px, min(2.95cqw, 1.65cqh), 16px);
+  }
+}
+@container (height < 410px) and (aspect-ratio >= 1.28) {
+  #cabinet.editing .galleryCase {
+    width: min(94cqw, 158cqh);
+  }
+  #cardTools {
+    grid-template-columns: 31% 64%;
+  }
+  #cabinet.editing #locker {
+    width: 64%;
+  }
+  .cardFields {
+    gap: 0;
+  }
+}
+@container (width < 560px) or (height < 410px) {
+  #cardZoom span {
+    font-size: 0;
+    border-radius: 50%;
+    top: -5px;
+    right: -6px;
+    padding: 5px;
+    box-shadow: 0 2px var(--ink);
+  }
+  #cardZoom svg {
+    width: 17px;
+  }
+}
+@media (orientation: landscape) and (max-width: 804px) {
+  #player .footnav #progress {
+    display: none;
+  }
+  #player #hint {
+    font-size: 12px;
+  }
+}
+@media (max-height: 480px) {
+  #cardTools:not([hidden]) {
+    font-size: 10px;
+  }
+  #cardTitle {
+    font-size: 14px;
+    padding: 0.16em 0.4em;
+  }
+  #editCard {
+    padding: 0.1em 0.8em;
+  }
+}

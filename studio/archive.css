@@ -1,0 +1,425 @@
+html:has(#archive[open]) {
+  overflow: hidden;
+}
+#archive [hidden] {
+  display: none !important;
+}
+#archive,
+#archivePlayback {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  background: linear-gradient(120deg, #faf5e5 12%, #e4f3f4 72%, #c7e8fb);
+}
+.archiveWrap {
+  width: min(1060px, 92%);
+  margin: 0 auto;
+  padding-bottom: 28px;
+}
+.archiveBar,
+.archiveBar strong,
+.archivePlayerBar,
+.archiveBoxButtons,
+#archive [role='group'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.archiveBar {
+  min-height: 76px;
+  gap: 16px;
+  font-size: 14px;
+}
+.archiveBar strong {
+  margin-right: auto;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.archiveBar svg {
+  transform: rotate(-9deg);
+}
+.archiveBar button,
+.archivePlayerBar button {
+  padding: 10px 0;
+  white-space: nowrap;
+}
+.archiveBar button:hover,
+.archivePlayerBar button:hover,
+.archiveActions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.archiveHero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff4d9;
+  padding: 28px clamp(20px, 4vw, 48px);
+  border-radius: 20px;
+}
+.archiveHero svg {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+}
+#archiveHeading {
+  font-size: clamp(32px, 4vw, 44px);
+  text-shadow: 0 3px var(--hot);
+  letter-spacing: 0.04em;
+}
+.archiveHero p {
+  margin: 10px 0 17px;
+  font-size: 14px;
+}
+.archiveHero b {
+  color: var(--yellow);
+}
+#archive .archivePrimary {
+  padding: 9px 22px;
+  --key-face: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+}
+#archive .archivePrimary:disabled {
+  cursor: progress;
+}
+#archiveYear {
+  margin: 25px 0 20px;
+}
+#archive [role='group'] {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#archive [role='group'] button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #37536b;
+}
+#archive [role='group'] button:hover {
+  border-color: var(--ink);
+}
+#archive [role='group'] button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--ink);
+}
+#archive #archiveYear button {
+  padding-inline: 10px;
+  font-variant-numeric: tabular-nums;
+}
+#archive #archiveYear button[aria-pressed='true'] {
+  background: #ffda60;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+#archiveStatus {
+  font-size: 14px;
+  color: #165c59;
+  font-weight: 650;
+}
+#archiveStatus.archiveError,
+#archive .archiveBox [role='alert'] {
+  color: #a4311a;
+}
+#archiveStatus:empty,
+#archive [role='alert']:empty,
+#archivePeriods:empty {
+  display: none;
+}
+#archiveList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 20px;
+}
+.archiveCard {
+  --shell: #2d64c7;
+  --stripe: #ffac68;
+  min-width: 0;
+}
+.archiveCard[data-type='quarter'] {
+  --shell: #107673;
+  --stripe: #80dfbc;
+}
+.archiveCard[data-type='month'] {
+  --shell: #b84831;
+  --stripe: #ffcf5c;
+}
+.archiveCard[data-type='week'] {
+  --shell: #474d9b;
+  --stripe: #adbafa;
+}
+.archiveCard [data-action='play'] {
+  width: 100%;
+  position: relative;
+  display: block;
+  padding: 14px;
+  text-align: left;
+  background: var(--shell);
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  box-shadow:
+    0 4px var(--ink),
+    inset 0 2px #ffffff55;
+}
+.archiveLabel {
+  display: block;
+  padding: 10px 14px 14px;
+  background: linear-gradient(to top, var(--stripe) 6px, #fff6df 6px);
+  border: 2px solid;
+  border-radius: 8px;
+}
+.archiveTitle,
+.archiveStamp,
+#archivePlaying {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.archiveTitle {
+  font-size: 18px;
+  font-weight: 850;
+}
+.archiveStamp {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--shell);
+}
+.archiveTape {
+  width: 51%;
+  max-width: 160px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--ink);
+}
+.archiveTape:after {
+  content: '';
+  height: 12px;
+  width: 30%;
+  background: repeating-linear-gradient(to right, #fff4de88 0 2px, transparent 2px 6px);
+}
+.archiveTape i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 5px solid #fff2cf;
+  outline: 2px dashed var(--ink);
+  outline-offset: -8px;
+  background: var(--stripe);
+}
+.archiveTape i + i {
+  order: 1;
+}
+.archivePlay {
+  position: absolute;
+  bottom: 14px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  padding: 0 8px;
+  height: 34px;
+}
+.archivePlay:before {
+  content: '';
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 11px solid var(--yellow);
+}
+.archiveCard [data-action='play']:hover .archivePlay {
+  color: var(--yellow);
+}
+.archiveActions {
+  display: flex;
+  gap: 18px;
+  padding: 6px 6px 0;
+}
+.archiveActions button {
+  font-size: 14px;
+  padding: 10px 2px;
+}
+.archiveActions [data-action='delete'] {
+  margin-left: auto;
+  color: #9e3b24;
+}
+#archiveEmpty {
+  padding: 42px 24px;
+  background: #fffdf4a8;
+  border: 1.5px dashed #8398a8;
+  border-radius: 16px;
+  color: #40576b;
+  text-align: center;
+}
+.archiveNote {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 26px;
+}
+.archiveBox {
+  width: min(460px, 92%);
+  max-width: none;
+  padding: clamp(16px, 4vw, 26px);
+  color: var(--ink);
+  background: #fffaf0;
+  border: 2px solid;
+  box-shadow: 0 6px var(--ink);
+  border-radius: 16px;
+  overscroll-behavior: contain;
+}
+.archiveBox::backdrop {
+  background: #102d498c;
+}
+.archiveBox h2 {
+  font-size: 23px;
+  margin: 0;
+}
+.archiveBox p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 15px;
+}
+#archiveDeleteName {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.archiveBox label {
+  display: block;
+  margin-bottom: 14px;
+}
+#archive #archiveKinds button {
+  flex: 1;
+  padding-inline: 6px;
+  border-color: #9aabba;
+}
+#archive #archivePeriods:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+  padding: 10px 0;
+  border-block: 1px dashed #94a8b7;
+}
+#archive #archivePeriods[data-kind='week']:not(:empty) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#archive #archivePeriods button {
+  font-size: 13px;
+  padding-inline: 0;
+  border-radius: 8px;
+}
+#archive #archivePeriods button[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.archiveBoxButtons {
+  margin-top: 22px;
+  justify-content: flex-end;
+  gap: 24px;
+}
+#archive #archiveConfirmDelete {
+  background: #b5361c;
+  color: white;
+}
+#archivePlayback[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--ink);
+  color: #fff4d9;
+  overflow: hidden;
+}
+.archivePlayerBar {
+  font-size: 14px;
+  gap: 22px;
+  padding-inline: clamp(14px, 3vw, 38px);
+}
+#archivePlaying {
+  font-size: 13px;
+  color: #c8d6e1;
+}
+#archiveScreen {
+  min-width: 0;
+  min-height: 0;
+}
+#archivePlayer {
+  height: 100%;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--ink);
+}
+@media (max-width: 790px) {
+  .archiveHero svg {
+    height: auto;
+    width: 68%;
+  }
+}
+@media (max-width: 560px) {
+  .archiveBar {
+    gap: 10px;
+    min-height: 62px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .archiveBar strong {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .archiveBar svg {
+    width: 29px;
+  }
+  .archiveHero {
+    padding: 22px 16px 48px;
+  }
+  .archiveHero p {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .archiveHero svg {
+    width: min(78%, 375px);
+    right: -3%;
+  }
+  #archive #archivePick {
+    padding: 7px 13px;
+    font-size: 14px;
+  }
+  #archiveYear {
+    margin: 18px 0;
+  }
+  #archive #archiveYear button {
+    font-size: 13px;
+  }
+  #archive #archivePeriods[data-kind='week']:not(:empty) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archiveCard [data-action='play'] {
+    transition: transform 0.18s;
+  }
+  .archiveCard [data-action='play']:hover {
+    transform: translateY(-3px);
+  }
+}

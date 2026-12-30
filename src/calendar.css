@@ -1,0 +1,195 @@
+.pulsePage {
+  --accent: #104db8;
+  --pulseUnit: var(--u);
+}
+.pulsePage .pulseMixer {
+  width: 96%;
+  border-block: calc(0.3 * var(--u)) solid var(--ink);
+  padding: calc(2.7 * var(--u)) 0;
+}
+.pulsePage #weekHits {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.1%;
+}
+.pulsePage #weekHits button {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ink);
+  font-size: calc(2.65 * var(--u));
+  font-weight: 810;
+}
+.pulsePage #weekHits button i {
+  height: calc(12 * var(--u));
+  width: 64%;
+  position: relative;
+  border-radius: 0.45em;
+  background: #fff9e75c;
+}
+.pulsePage #weekHits button i::before {
+  content: '';
+  background: var(--accent);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: bottom;
+  transform: scaleY(var(--fill));
+}
+.pulsePage #weekHits button span {
+  display: block;
+  padding: 0.15em 0 0.22em;
+  width: 100%;
+  border-radius: 2em;
+}
+.pulsePage #weekHits button[aria-pressed='true'] i::before {
+  background: var(--red);
+}
+.pulsePage #weekHits button[aria-pressed='true'] span {
+  color: var(--cream);
+  background: var(--ink);
+}
+.pulsePage #weekRead {
+  font-weight: 780;
+  font-size: calc(3.05 * var(--u));
+  padding-top: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+.pulsePage .pulseSheet {
+  width: 89%;
+  height: 87%;
+  background: var(--cream);
+  border: calc(0.41 * var(--pulseUnit)) solid var(--ink);
+  box-shadow:
+    0 calc(1.1 * var(--pulseUnit)) var(--ink),
+    0 calc(3.2 * var(--pulseUnit)) calc(5 * var(--pulseUnit)) #10274424;
+  border-radius: calc(3.3 * var(--pulseUnit));
+  padding: calc(3.75 * var(--pulseUnit)) 5%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 3%;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  rotate: 1.6deg;
+}
+.pulsePage .pulseHeading,
+.pulsePage .pulseLegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(3.08 * var(--pulseUnit));
+}
+.pulsePage .pulseHeading {
+  border-bottom: calc(0.33 * var(--pulseUnit)) solid;
+  padding-bottom: 0.5em;
+}
+.pulsePage .pulseHeading b {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  font-weight: 900;
+  font-size: 1.48em;
+  letter-spacing: 0.04em;
+}
+.pulsePage .pulseHeading svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--red);
+}
+.pulsePage #pulseGrid {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3.2% 5%;
+  font-size: calc(2.65 * var(--pulseUnit));
+}
+.pulsePage #pulseGrid > div {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto 1fr;
+  row-gap: 0.28em;
+}
+.pulsePage #pulseGrid > div > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 4% 3.1%;
+  min-height: 0;
+}
+.pulsePage .pulseLegend {
+  font-size: calc(2.58 * var(--pulseUnit));
+  border-top: 1.6px dashed #10274470;
+  padding-top: 0.62em;
+}
+.pulsePage .pulseLegend span {
+  display: flex;
+  align-items: center;
+  gap: 0.27em;
+}
+.pulsePage .pulseLegend i {
+  width: 0.8em;
+  height: 0.8em;
+}
+.pulsePage .pulseSheet i {
+  display: block;
+  background-color: #dcded3;
+  border-radius: 0.105em;
+}
+.pulsePage .pulseSheet [data-tone='1'] {
+  background-color: #93d2ff;
+}
+.pulsePage .pulseSheet [data-tone='2'] {
+  background-color: #439bf2;
+}
+.pulsePage .pulseSheet [data-tone='3'] {
+  background-color: #1b59ce;
+}
+.pulsePage .pulseSheet [data-tone='4'] {
+  background-color: #102744;
+}
+.pulsePage .pulseSheet i.marked {
+  box-shadow: 0 0 0 max(0.9px, calc(0.21 * var(--pulseUnit))) #ff6039;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .pulsePage {
+    --pulseUnit: min(1.15cqw, 0.69cqh);
+  }
+  .pulsePage .story {
+    gap: min(2.1cqh, 4cqw);
+  }
+  .pulsePage .pulseMixer {
+    width: 100%;
+    padding-block: 1.35cqh;
+  }
+  .pulsePage #weekHits button {
+    font-size: min(3.55cqw, 2.16cqh);
+  }
+  .pulsePage #weekRead {
+    font-size: min(4.05cqw, 2.43cqh);
+    padding-top: 0.55em;
+  }
+  .pulsePage .pulseSheet {
+    width: min(85%, 53cqh);
+    height: 87%;
+    max-height: 81cqw;
+    padding: calc(2.95 * var(--pulseUnit)) calc(3.7 * var(--pulseUnit));
+  }
+  .pulsePage #pulseGrid {
+    font-size: calc(2.98 * var(--pulseUnit));
+  }
+  .pulsePage .pulseLegend {
+    font-size: calc(2.84 * var(--pulseUnit));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulsePage #weekHits button i::before,
+  .pulsePage #weekHits button span {
+    transition:
+      background-color 0.23s,
+      color 0.23s;
+  }
+}

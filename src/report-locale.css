@@ -1,0 +1,87 @@
+.reportLanguage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.8em 0 1em;
+  font-weight: 800;
+}
+#reportLanguage {
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  border: 2px solid currentColor;
+  border-radius: 2em;
+  padding: 0.28em 0.65em;
+  cursor: pointer;
+}
+html:lang(en) .story h2:not(.song) {
+  font-size: calc(7.6 * var(--u));
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+html:lang(en) .story .eyebrow,
+html:lang(en) .vaultCaption small {
+  letter-spacing: 0.045em;
+}
+html:lang(en) .story p {
+  line-height: 1.4;
+}
+html:lang(en) .dusk .story h2 br,
+html:lang(en) #bandTitle br {
+  display: inline;
+}
+html:lang(en) #lengthRows :is(span, b) {
+  font-size: 2.65em;
+}
+html:lang(en) #lengthRows button {
+  grid-template-columns: 20em 1fr 18em;
+}
+html:lang(en) .pulsePage .story h2 {
+  font-size: calc(7.1 * var(--u));
+}
+html:lang(en) #bandMonth {
+  font-size: 2.55em;
+}
+html:lang(en) .bName {
+  font-size: 11.4cqw;
+  letter-spacing: 0.075em;
+}
+html:lang(en) .backFoot {
+  font-size: 4.8cqw;
+}
+html:lang(en) #worldStatus:has(+ #worldEntries[aria-label='Demo leaderboard']) {
+  color: #246960;
+  font-weight: 800;
+}
+@media (max-width: 740px) {
+  html:lang(en) .brand {
+    font-size: 0;
+  }
+  html:lang(en) .brand svg {
+    width: 25px;
+    height: 25px;
+  }
+  html:lang(en) .brand :is(span, b) {
+    display: none;
+  }
+  html:lang(en) .story h2:not(.song) {
+    font-size: min(7.6cqw, 4.1cqh);
+  }
+  html:lang(en) #insets .insetHead {
+    letter-spacing: 0;
+  }
+  html:lang(en) #insets .insetHead button {
+    white-space: nowrap;
+  }
+  html:lang(en) :is(#cabinKey, #sideB, #menu, #music) {
+    padding-inline: 0.66em;
+  }
+  html:lang(en) #traitProof {
+    line-height: 1.25;
+  }
+}
+:lang(en) #posterSlots button {
+  white-space: normal;
+  text-wrap: balance;
+}

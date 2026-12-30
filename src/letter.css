@@ -1,0 +1,217 @@
+/* The letter is a stretch of the same track, including the entire signature. */
+#mail {
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  inset: calc(clamp(50px, 8dvh, 85px) + env(safe-area-inset-top)) 0
+    calc(clamp(54px, 8.5dvh, 90px) + env(safe-area-inset-bottom));
+  z-index: 2;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 2.5%, #000 97.5%, transparent);
+}
+#mail:not([inert]) #post {
+  pointer-events: auto;
+  user-select: text;
+  cursor: text;
+}
+.letterBox {
+  position: relative;
+  margin: auto;
+  width: min(91vw, 720px, 105dvh);
+  height: 100%;
+  perspective: 1200px;
+  container-type: inline-size;
+}
+#mail #post {
+  --rule: clamp(29px, 5.55cqw, 36px);
+  position: absolute;
+  top: 0;
+  left: 1.8%;
+  width: 96.4%;
+  background: #fff6df;
+  background-image: linear-gradient(90deg, #e2ba8222, transparent 7% 95%, #edb77a24);
+  outline: none;
+  border: 2px solid #142c52;
+  border-radius: 5px;
+  box-shadow:
+    0 5px #bda883,
+    0 8px #0a1d3b,
+    0 15px 38px #02163338;
+  padding: clamp(23px, 6cqw, 40px) 8.2% clamp(32px, 8cqw, 66px);
+  color: #192e50;
+  overflow-wrap: anywhere;
+  z-index: 2;
+  transform-origin: 50% 0;
+}
+#post:before,
+#post:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(6px, 1.6cqw, 11px);
+  background: repeating-linear-gradient(
+    -55deg,
+    #ef553d 0 13px,
+    transparent 13px 21px,
+    #1a55b6 21px 34px,
+    transparent 34px 42px
+  );
+}
+#post:after {
+  top: auto;
+  bottom: 0;
+}
+.mailhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid #183760;
+  margin-bottom: 1.4em;
+  padding-bottom: 1.1em;
+}
+.postal {
+  font:
+    800 clamp(10px, 2.4cqw, 14px) Rewind,
+    sans-serif;
+  color: #d54b33;
+  letter-spacing: 0.16em;
+}
+#post .mailhead h2 {
+  margin: 0.22em 0 0;
+  color: #102744;
+  font:
+    900 clamp(23px, 6.3cqw, 36px) / 1.3 Rewind,
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+#post .stamp {
+  width: 34%;
+  max-width: 146px;
+  transform: rotate(-4deg);
+  height: auto;
+}
+#mail #post p {
+  font-size: clamp(15px, 3.95cqw, 18px);
+  line-height: var(--rule);
+  font-weight: 510;
+  margin: 0 0 0.98em;
+  letter-spacing: 0.025em;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--rule) - 1px),
+    #3960981c calc(var(--rule) - 1px) var(--rule)
+  );
+}
+#mail #post blockquote {
+  color: #134b9d;
+  font-size: clamp(19px, 4.3cqw, 25px);
+  line-height: 1.68;
+  border-left: 0.2em solid #ff6646;
+  margin: 1.35em 0;
+  padding-left: 0.8em;
+}
+#mail #post .sign {
+  font-size: clamp(14px, 3.3cqw, 17px);
+  color: #1745a2;
+  margin: 2.4em 0 0.35em;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+.envelopeBack,
+.envelopeFront {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.7;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform-origin: center;
+}
+.envelopeBack {
+  z-index: 1;
+  border-radius: 8px;
+  background: #b9633f;
+  box-shadow:
+    0 9px 0 #122647,
+    0 12px 35px #05182f78;
+  border: 3px solid var(--ink);
+}
+.envelopeFront {
+  z-index: 3;
+  pointer-events: none;
+}
+.foldLeft,
+.foldRight,
+.foldBottom,
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #ffbf5c;
+  border-radius: 5px;
+}
+.foldLeft {
+  clip-path: polygon(0 0, 65% 67%, 0 100%);
+  background: linear-gradient(31deg, #ed9556, #ffda7b);
+}
+.foldRight {
+  clip-path: polygon(100% 0, 35% 67%, 100% 100%);
+  background: linear-gradient(-31deg, #f7a554, #ffe998);
+}
+.foldBottom {
+  clip-path: polygon(0 98%, 50% 41%, 100% 98%, 100% 100%, 0 100%);
+  background: linear-gradient(#ffb446 35%, #ffe49b);
+}
+.flap {
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: 50% 0;
+  background: linear-gradient(#ffda71, #ff9556);
+}
+.seal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  top: 56%;
+  width: 15cqw;
+  height: 15cqw;
+  translate: -50% -50%;
+  font:
+    800 9cqw/1 Rewind,
+    sans-serif;
+  color: #ffda7d;
+  background: #f65939;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.45cqw #c02c26,
+    0 0 0 1.35cqw #ff6140,
+    0 1.2cqw 0 1.23cqw #a02524;
+}
+#thread {
+  z-index: 2;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .letterBox {
+    width: min(91vw, 75dvh);
+  }
+  #mail {
+    inset: 44px 0;
+  }
+  #mail #post {
+    padding: 18px 6%;
+  }
+  #mail #post p {
+    font-size: 14px;
+    line-height: 25px;
+    --rule: 25px;
+  }
+  #post .stamp {
+    max-width: 85px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelopeBack,
+  .envelopeFront {
+    display: none;
+  }
+}

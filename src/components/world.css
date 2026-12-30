@@ -1,0 +1,403 @@
+#insets > #world:not([hidden]) {
+  width: min(990px, 100%);
+  height: 100%;
+  gap: min(1.4dvh, 18px);
+  padding-block: 1dvh;
+}
+#world [hidden] {
+  display: none !important;
+}
+#insets #worldBody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  padding: 2px 8px 12px 2px;
+  line-height: 1.54;
+  font-size: clamp(14px, min(1.5vw, 2.3dvh), 17px);
+}
+#worldMode,
+#worldNote,
+#worldStatus,
+.worldFoot {
+  font-size: 0.88em;
+}
+#worldMode {
+  color: #246960;
+}
+#worldFamilies,
+#worldTools,
+#worldMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.7em;
+}
+#worldTools {
+  margin-bottom: 1.1em;
+}
+#worldFamilies button,
+#worldTools button,
+#worldMetrics button {
+  padding: 0.28em 0.64em;
+  font-size: 0.9em;
+  color: var(--ink);
+  border: 1.5px solid;
+  border-radius: 1.5em;
+  background: #fffbeb;
+}
+#worldMetrics button {
+  border-radius: 8px;
+}
+#world :is(#worldFamilies, #worldTools, #worldMetrics) button:hover {
+  background: #ffe3a1;
+}
+#world :is(#worldFamilies, #worldTools, #worldMetrics) button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 2px var(--ink);
+}
+#worldMetrics b {
+  width: 100%;
+  font-size: 0.85em;
+  color: #82401f;
+  margin-top: 0.35em;
+}
+#worldPersonal {
+  margin: 1em 0;
+  padding: 0.95em 1em;
+  background: linear-gradient(115deg, #102744, #184b6f);
+  border-radius: 12px;
+  color: var(--cream);
+  font-weight: 800;
+}
+#worldValue {
+  display: block;
+  font-size: clamp(20px, 2.15vw, 29px);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: #ffdb78;
+}
+#worldJoin label {
+  display: flex;
+  gap: 0.6em;
+  align-items: start;
+  font-size: 0.9em;
+  cursor: pointer;
+  font-weight: 650;
+}
+#worldConsent {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.16em 0;
+  accent-color: var(--blue);
+}
+#worldNickname,
+#worldPublish,
+#worldWithdraw,
+#worldUpload,
+#worldPublic,
+#worldLogin {
+  display: inline-flex;
+  margin: 0.7em 0 0.35em;
+  padding: 0.48em 1em;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  border: var(--line);
+  border-radius: 2em;
+  text-decoration: none;
+  align-items: center;
+}
+#worldWithdraw {
+  color: var(--ink);
+  background: transparent;
+}
+#worldPublish:disabled {
+  background: #dedbcf;
+  color: #495463;
+  cursor: default;
+}
+#worldEntries {
+  list-style: none;
+  padding: 0;
+  margin: 0.85em 0;
+}
+#worldEntries li {
+  display: grid;
+  grid-template-columns: 1.75em 1fr auto;
+  align-items: center;
+  padding: 0.55em 0.7em;
+  margin-block: 0.38em;
+  font-weight: 720;
+  border-radius: 8px;
+  background: linear-gradient(to right, #b1e7d7 var(--bar), #fff9e8 var(--bar));
+  font-variant-numeric: tabular-nums;
+}
+#worldEntries .first {
+  background: linear-gradient(to right, #ffda73 var(--bar), #fff9e8 var(--bar));
+}
+#worldEntries .mine {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#worldEntries span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+#worldEntries .crewFaces {
+  flex: none;
+  width: 1.85em;
+  height: auto;
+}
+#worldEntries strong {
+  font-size: 1.08em;
+}
+#worldStatus:has(+ #worldEntries[aria-label="虚构示例排行"]) {
+  font-weight: 800;
+  color: #246960;
+}
+#worldEntries li:nth-child(-n + 3) strong {
+  display: grid;
+  place-items: center;
+  width: 1.42em;
+  height: 1.42em;
+  color: var(--cream);
+  background: #184b6f;
+  border-radius: 50%;
+}
+#worldEntries li.first strong {
+  background: #944205;
+}
+#worldRefresh::after {
+  content: '';
+  display: inline-block;
+  box-sizing: border-box;
+  width: .9em;
+  height: .9em;
+  margin-inline-start: .4em;
+  vertical-align: -.06em;
+  border: .14em solid;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  scale: 0;
+  opacity: 0;
+  transition: scale .18s, opacity .18s;
+}
+#worldRefresh[aria-busy=true]::after {
+  scale: 1;
+  opacity: 1;
+  animation: worldSpin .8s linear infinite;
+}
+@keyframes worldSpin {
+  to { rotate: 1turn; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #worldRefresh[aria-busy]::after { animation: none; transition: none; }
+}
+#worldStatus[data-error] {
+  color: #90391c;
+  font-weight: 700;
+}
+#worldConsentText,
+#worldEntries span,
+#worldEntries b,
+#worldValue {
+  overflow-wrap: anywhere;
+}
+.worldFoot {
+  border-top: 1.5px dashed #10274466;
+  padding-top: 0.8em;
+}
+@media (max-width: 740px) {
+  #insets #worldBody {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 14px;
+    gap: 12px;
+  }
+  #worldFamilies button,
+  #worldTools button,
+  #worldMetrics button {
+    min-height: 34px;
+    padding: 0.24em 0.52em;
+  }
+  #worldMetrics b {
+    margin-top: 0;
+  }
+}
+@media (max-width: 359px) {
+  #insets #world .insetHead::before {
+    display: none;
+  }
+  #worldEntries li {
+    font-size: 0.88em;
+  }
+}
+#worldJump {
+  display: none;
+}
+#worldModel h3,
+#worldInsights h3 {
+  margin-top: 1em;
+}
+#worldInsights {
+  border-top: 1px dashed #243b5366;
+  margin-top: 1em;
+}
+#worldHeat {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(var(--weeks), 1fr);
+  grid-auto-flow: column;
+  gap: 1px;
+  margin: 1em 0 0.55em;
+}
+#worldHeat i {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: #e4dfcb;
+}
+#worldHeat [data-level='1'] {
+  background: #a9ded2;
+}
+#worldHeat [data-level='2'] {
+  background: #57b3aa;
+}
+#worldHeat [data-level='3'] {
+  background: #207789;
+}
+#worldHeat [data-level='4'] {
+  background: #123155;
+}
+#worldHeat i:hover {
+  outline: 1px solid #102744;
+}
+.heatLegend,
+#worldPreferences div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3em;
+}
+.heatLegend,
+#worldPreferences {
+  font-size: 0.86em;
+}
+.heatLegend i {
+  display: inline-block;
+  width: 3.5em;
+  height: 0.74em;
+  background: linear-gradient(90deg, #a9ded2, #123155);
+}
+#worldPreferences div {
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(to right, #26776a var(--share), #dedbcf var(--share)) 1;
+  padding: 0.45em 0;
+}
+@media (max-width: 740px) {
+  #worldJump {
+    display: inline-block;
+    color: var(--blue);
+    font-weight: 800;
+    margin-bottom: 0.8em;
+  }
+}
+/* Scroll layout still measures the A side. Its active slide can explicitly
+   restore visibility, so hide the descendants as well in the account view. */
+.profilePending #player,
+.profilePending #player *,
+.profileOnly #player > :is(header, footer, #gallery, #book, #mail, #sky, #coast, #thread),
+.profileOnly #player > :is(header, footer, #gallery, #book, #mail, #sky, #coast, #thread) * {
+  visibility: hidden !important;
+}
+.profileOnly #player {
+  background: #164bce;
+}
+#communityConfirm,
+#cloudUpload {
+  width: min(91vw, 30em);
+  max-height: 86dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 32px);
+  color: var(--ink);
+  background: var(--cream);
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.6;
+  box-shadow: 0 6px var(--ink);
+}
+#communityConfirm::backdrop,
+#cloudUpload::backdrop {
+  background: #081d4099;
+}
+#cloudUpload [hidden] {
+  display: none !important;
+}
+#cloudUpload > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#cloudUpload h2,
+#cloudUpload h3 {
+  margin: 0;
+}
+#cloudUpload p {
+  margin: 0.7em 0;
+}
+#cloudUpload label {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  font-weight: 680;
+  margin: 0.5em 0;
+  cursor: pointer;
+}
+#cloudUpload input {
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: var(--blue);
+  flex: none;
+}
+#cloudUpload a,
+#cloudLabel {
+  color: var(--blue);
+  font-weight: 800;
+}
+#communityConfirm form {
+  display: flex;
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+#communityConfirm button,
+#cloudUpload button:not(#cloudClose) {
+  color: var(--cream);
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  border-radius: 2em;
+  font-weight: 750;
+  padding: 0.45em 1em;
+  margin-top: 0.5em;
+}
+#communityConfirm #communityCancel {
+  color: var(--ink);
+  background: transparent;
+}
+#cloudUpload button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#cloudClose {
+  font-size: 1.65em;
+  min-width: 1.45em;
+}
+#cloudMessage {
+  color: #90391c;
+  font-weight: 650;
+}

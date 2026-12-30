@@ -1,0 +1,61 @@
+/* The paper border follows the chosen sky. The chart stays outside the picture. */
+.slide.dusk[data-daypart] .art.edge img {
+  border-color: var(--accent);
+  object-position: 51% 53%;
+}
+.dusk[data-daypart] #hourRead {
+  align-items: baseline;
+  color: var(--accent);
+  gap: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.dusk[data-daypart] :is(.story p, #hourRead) {
+  text-shadow:
+    0 1px 4px #102744,
+    0 0 9px #102744;
+}
+.dusk[data-daypart] #hours [aria-pressed='true'][data-empty] i {
+  min-height: 0;
+  width: min(62%, 1.15em);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+}
+.dusk[data-daypart] #hourRead small {
+  font-size: 0.85em;
+  color: var(--cream);
+  font-weight: 570;
+  letter-spacing: 0.1em;
+}
+.dusk[data-daypart] #hours button[aria-pressed='true'] i {
+  background: var(--accent);
+  box-shadow: 0 0 1em color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.dusk[data-daypart] #hours i {
+  background: #8bcafb;
+  background: color-mix(in srgb, var(--accent) 15%, #78c5fd);
+}
+.dusk[data-daypart] #hours button:not([aria-pressed='true']):hover i {
+  background: var(--cream);
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 541px) {
+  .dusk[data-daypart] .story h2 {
+    font-size: min(6.05cqw, 4.15cqh);
+    white-space: nowrap;
+  }
+  .dusk[data-daypart] #hourRead small {
+    letter-spacing: 0;
+    font-size: 0.88em;
+  }
+  .dusk[data-daypart] .story .hourset {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@container (max-width: 355px) {
+  .dusk[data-daypart] #hourRead small {
+    display: none;
+  }
+}

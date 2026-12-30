@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.mp3 binary
+year-in-review-generator.html text eol=lf -diff linguist-generated=true
+scripts/validators.mjs text eol=lf -diff linguist-generated=true
