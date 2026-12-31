@@ -133,11 +133,17 @@
   margin-block: 0.38em;
   font-weight: 720;
   border-radius: 8px;
-  background: linear-gradient(to right, #b1e7d7 var(--bar), #fff9e8 var(--bar));
+  background: linear-gradient(#b1e7d7, #b1e7d7) left center / var(--bar) 100% no-repeat #fff9e8;
+  transition: background-size .22s ease-out;
   font-variant-numeric: tabular-nums;
 }
 #worldEntries .first {
-  background: linear-gradient(to right, #ffda73 var(--bar), #fff9e8 var(--bar));
+  background-image: linear-gradient(#ffda73, #ffda73);
+}
+#worldEntries[aria-busy=true],
+.worldResults [inert] {
+  opacity: .6;
+  transition: opacity .12s .15s;
 }
 #worldEntries .mine {
   outline: 2px solid var(--blue);

@@ -16,14 +16,31 @@ function worldText(zh, en) {
   }
   const nicknameLink = field('Nickname');
   if (communityEnabled) {
-    nicknameLink.href = '/me#nickname';
-    nicknameLink.textContent = t('设置 Fun 昵称后上榜 ↗', 'Set a Fun nickname to join ↗', '設定 Fun 暱稱後上榜 ↗', 'Fun のニックネームを設定して参加 ↗', 'Fun 닉네임 설정 후 참여 ↗');
+    nicknameLink.textContent = t('设置 Fun 昵称', 'Set a Fun nickname', '設定 Fun 暱稱', 'Fun のニックネームを設定', 'Fun 닉네임 설정');
+    nicknameLink.onclick = async () => {
+      if (!account?.csrf || nicknameLink.inert || nicknameLink.hidden || nicknameLink.disabled) return;
+      const current = version;
+      nicknameLink.disabled = true;
+      try {
+        const saved = await window.openFunNickname(nicknameLink, { csrf: account.csrf, t });
+        if (saved) cloudReport.notifyProfile?.();
+        if (saved && current === version) {
+          nickname = saved;
+          await refresh();
+        }
+      } catch {
+        if (current === version) failed();
+      } finally {
+        nicknameLink.disabled = false;
+      }
+    };
   }
-  let nickname,
+  let account, nickname, lastInsight,
     metric = 'days',
     tool = 'all',
     version = 0,
-    writing = false;
+    writing = false,
+    rediscover = false;
   const consent = field('Consent'),
     publish = field('Publish'),
     withdraw = field('Withdraw');
@@ -33,13 +50,14 @@ function worldText(zh, en) {
     return el;
   };
   const text = (key, value) => {
-    field(key).textContent = value;
+    const node = field(key);
+    if (node.textContent !== value) node.textContent = value;
   };
   function option(key, label, select) {
     const button = make('button', label);
     button.dataset.key = key;
     button.onclick = () => {
-      if (writing || button.getAttribute('aria-pressed') === 'true') return;
+      if (writing || (communityEnabled && !account?.csrf) || button.getAttribute('aria-pressed') === 'true') return;
       select(key);
       refresh();
     };
@@ -58,20 +76,27 @@ function worldText(zh, en) {
     }
     return own;
   }
+  const optionCache = new Map();
   function choices(parent, labels, available, select) {
     const container = field(parent);
     const keys = Object.keys(labels).filter((key) => !communityEnabled || available.has(key));
     const buttons = container.querySelectorAll('button');
     if (keys.length !== buttons.length || keys.some((key, i) => buttons[i].dataset.key !== key)) {
-      container.replaceChildren();
-      const add = (key) => container.append(option(key, labels[key], select));
+      const cache = optionCache.get(parent) || new Map();
+      optionCache.set(parent, cache);
+      const parts = [];
+      const add = key => {
+        if (!cache.has(key)) cache.set(key, option(key, labels[key], select));
+        parts.push(cache.get(key));
+      };
       if (parent === 'Metrics') {
         for (const [group, members] of groups) {
           const visible = members.filter((key) => keys.includes(key));
-          if (visible.length) container.append(make('b', group));
+          if (visible.length) parts.push(make('b', group));
           visible.forEach(add);
         }
       } else keys.forEach(add);
+      container.replaceChildren(...parts);
     }
     return keys;
   }
@@ -100,63 +125,78 @@ function worldText(zh, en) {
     return !!metric;
   }
   function updateButtons() {
-    publish.disabled = !nickname || !consent.checked || writing;
-    withdraw.disabled = writing;
-    field('Families').inert = field('Tools').inert = field('Metrics').inert = writing;
+    const locked = writing || field('Refresh').disabled;
+    consent.disabled = locked;
+    publish.disabled = !nickname || !consent.checked || locked;
+    withdraw.disabled = locked;
+    field('Families').inert = field('Tools').inert = field('Metrics').inert = writing || (communityEnabled && !account?.csrf);
   }
   function loading(active) {
     const button = field('Refresh');
     button.disabled = active;
+    field('Entries').setAttribute('aria-busy', String(active));
+    updateButtons();
     button.setAttribute('aria-busy', String(active));
+    field('Join').inert = withdraw.inert = nicknameLink.inert = field('Upload').inert = active;
     if (active) {
       field('Status').removeAttribute('data-error');
-      nicknameLink.hidden = true;
+      consent.checked = false;
       text('Status', writing
         ? t('正在更新…', 'Updating…', '正在更新…', '更新中…', '업데이트 중…')
         : t('正在读取排行…', 'Loading rankings…', '正在讀取排行…', '順位を読み込み中…', '순위 불러오는 중…'));
     }
   }
+  function resetResults() {
+    field('Upload').hidden = field('Login').hidden = field('Join').hidden = withdraw.hidden = nicknameLink.hidden = true;
+    field('Personal').hidden = field('Insights').hidden = true;
+    list.replaceChildren();
+    for (const key of ['Scope', 'Title', 'Note', 'Value', 'Place', 'ConsentText'])
+      text(key, '');
+  }
   function failed() {
+    resetResults();
     field('Status').setAttribute('data-error', '');
     text('Status', t('无法确认最新排名，请刷新后重试。', 'Could not verify the latest rankings. Refresh and try again.',
       '無法確認最新排名，請重新整理後再試。', '最新の順位を確認できません。更新して再試行してください。', '최신 순위를 확인할 수 없어요. 새로 고침 후 다시 시도하세요.'));
   }
   consent.onchange = updateButtons;
+  const list = field('Entries');
   function show(entries, unit) {
     let rank = 0;
-    const fragment = document.createDocumentFragment();
+    let place = '';
     for (const [i, row] of entries.entries()) {
       if (i === 0 || entries[i - 1].value !== row.value) rank = i + 1;
-      const item = document.createElement('li');
+      let item = list.children[i];
+      if (!item) {
+        item = document.createElement('li');
+        const name = make('span', '');
+        name.dataset.noI18n = '';
+        item.append(make('strong', ''), name, make('b', ''));
+        list.append(item);
+      }
       item.classList.toggle('mine', Boolean(row.mine));
       item.classList.toggle('first', rank === 1);
-      item.style.setProperty(
-        '--bar',
-        (entries[0].value ? (100 * row.value) / entries[0].value : 0) + '%',
-      );
-      const name = make('span', communityEnabled
+      item.style.setProperty('--bar', (entries[0].value ? (100 * row.value) / entries[0].value : 0) + '%');
+      const [number, name, score] = item.children;
+      const label = communityEnabled
         ? (row.nickname || t('匿名', 'Anonymous', '匿名', '匿名', '익명')) +
           (row.mine ? t('（我）', ' (me)', '（我）', '（自分）', ' (나)') : '')
-        : row.name);
-      name.dataset.noI18n = '';
-      if (communityEnabled && window.funAvatar)
-        name.insertAdjacentHTML('afterbegin', window.funAvatar(row.nickname ? row.avatar : 'person'));
-      item.append(
-        make('strong', rank), name,
-        make('b', fmt(row.value) + ' ' + unit),
-      );
-      fragment.append(item);
+        : row.name;
+      const avatar = row.nickname ? row.avatar : 'person';
+      if (name.textContent !== label || name.dataset.avatar !== String(avatar)) {
+        name.textContent = label;
+        name.dataset.avatar = String(avatar);
+        if (communityEnabled && window.funAvatar)
+          name.insertAdjacentHTML('afterbegin', window.funAvatar(avatar));
+      }
+      number.textContent = rank;
+      score.textContent = fmt(row.value) + ' ' + unit;
       if (row.mine)
-        text(
-          'Place',
-          worldText('第 ', '#') +
-            rank +
-            worldText(' 名 · 共 ', ' of ') +
-            entries.length +
-            worldText(' 人', ' people'),
-        );
+        place = worldText('第 ', '#') + rank + worldText(' 名 · 共 ', ' of ') +
+          entries.length + worldText(' 人', ' people');
     }
-    field('Entries').replaceChildren(fragment);
+    while (list.childElementCount > entries.length) list.lastElementChild.remove();
+    text('Place', place);
     if (communityEnabled)
       text(
         'Status',
@@ -166,9 +206,11 @@ function worldText(zh, en) {
       );
   }
   function insight(model, year) {
+    const stats = cloudReport.stats;
+    if (lastInsight?.stats === stats && lastInsight.tool === tool && lastInsight.year === year) return;
+    lastInsight = { stats, tool, year };
     const days = model.activity(tool);
     const heat = field('Heat');
-    heat.replaceChildren();
     text(
       'Day',
       days
@@ -186,12 +228,13 @@ function worldText(zh, en) {
       for (let day = start; day < end; day += 86400000) {
         const key = new Date(day).toISOString().slice(0, 10);
         const n = cells.get(key) || 0;
-        const square = make('i', '');
+        const square = heat.children[(day - start) / 86400000] || make('i', '');
         if (day === start) square.style.gridRowStart = offset + 1;
         square.dataset.level = String(n ? Math.max(1, Math.ceil(4 * Math.sqrt(n / max))) : 0);
         square.title = key + ' · ' + fmt(n) + worldText(' 条消息', ' messages');
-        heat.append(square);
+        if (!square.parentNode) heat.append(square);
       }
+      if (heat.childElementCount > (end - start) / 86400000) heat.lastElementChild.remove();
       heat.onpointerover = heat.onclick = (e) => {
         if (e.target.title) text('Day', e.target.title);
       };
@@ -217,30 +260,27 @@ function worldText(zh, en) {
       );
   }
   async function discover() {
-    if (writing) return;
+    if (writing) {
+      rediscover = true;
+      return;
+    }
     if (!communityEnabled) return refresh();
     const serial = ++version;
     field('Refresh').hidden = false;
-    field('Upload').hidden = field('Login').hidden = field('Join').hidden = withdraw.hidden = true;
-    field('Personal').hidden = field('Insights').hidden = true;
-    consent.checked = false;
-    updateButtons();
-    field('Entries').replaceChildren();
-    for (const key of ['Scope', 'Title', 'Note', 'Value', 'Place', 'ConsentText', 'Mode'])
-      text(key, '');
-    options = [];
-    const previous = { tool, metric };
-    filters(annualRanking({}));
-    ({ tool, metric } = previous);
+    account = null;
     loading(true);
     try {
-      const account = await communityApi('me');
+      const next = await communityApi('me');
       if (serial !== version) return;
-      nickname = account.nickname;
-      await cloudReport.sync(account);
+      await cloudReport.sync(next);
       if (serial !== version) return;
-      text('Mode', account.rehearsal ? worldText('本机演练', 'Local demo') : worldText('全球排行', 'Global rankings'));
-      if (!account.csrf) {
+      text('Mode', next.rehearsal ? worldText('本机演练', 'Local demo') : worldText('全球排行', 'Global rankings'));
+      if (!next.csrf) {
+        resetResults();
+        options = [];
+        const previous = { tool, metric };
+        filters(annualRanking({}));
+        ({ tool, metric } = previous);
         text('Status', t(
           '无需登录即可查看公开榜单。上榜请登录并选择年报，授权公开 Fun 昵称、头像和单项成绩。',
           'Anyone can view the rankings. To join, sign in, choose your report and agree to share your Fun nickname, avatar and one result publicly.',
@@ -248,13 +288,15 @@ function worldText(zh, en) {
           '閲覧はログイン不要です。参加にはログインしてレポートを選び、Fun のニックネーム、アイコン、成績一項目の公開に同意してください。',
           '로그인 없이 순위를 볼 수 있어요. 참여하려면 로그인하고 리포트를 선택한 뒤 Fun 닉네임과 프로필 사진, 한 항목의 결과 공개에 동의하세요.',
         ));
-        text('Login', account.rehearsal ? worldText('模拟登录 ↗', 'Demo sign-in ↗') :
+        text('Login', next.rehearsal ? worldText('模拟登录 ↗', 'Demo sign-in ↗') :
           t('登录选年报 ↗', 'Sign in to choose a report ↗', '登入選年報 ↗', 'ログインしてレポートを選ぶ ↗', '로그인 후 리포트 선택 ↗'));
         field('Login').hidden = false;
         return;
       }
       const result = await communityApi('board', {});
       if (serial !== version) return;
+      account = next;
+      nickname = account.nickname;
       options = result.options.filter(row => row.year === cloudReport.data.year);
       if (cloudReport.id) options.push(...ownOptions(annualRanking(cloudReport.stats)));
       return refresh();
@@ -265,11 +307,13 @@ function worldText(zh, en) {
     }
   }
   async function refresh(action = 'board') {
-    if (writing) return;
-    const serial = ++version;
+    if (writing || (communityEnabled && !account?.csrf)) return;
+    if (action === 'publish' && (publish.disabled || field('Join').hidden)) return;
+    if (action === 'unpublish' && (withdraw.disabled || withdraw.hidden)) return;
     const year = cloudReport.data.year;
     const model = annualRanking(cloudReport.stats);
     if (!filters(model)) {
+      resetResults();
       loading(false);
       field('Upload').hidden = !!cloudReport.id;
       text('Status', worldText('本年度还没有人上榜。', 'No entries for this year yet.'));
@@ -280,33 +324,33 @@ function worldText(zh, en) {
     const byModel = metric.startsWith('model');
     const query = { year, tool, metric, ...(byModel ? { family } : {}) };
     const scope = tools[tool] + (byModel ? ' · ' + families[family] : '');
-    field('Personal').hidden = field('Insights').hidden = communityEnabled && !cloudReport.id;
     for (const button of field('Families').children)
       button.setAttribute('aria-pressed', String(button.dataset.key === family));
-    insight(model, year);
-    if (action === 'publish' && (!nickname || !consent.checked || !count(value) || field('Join').hidden)) return;
-    if (action === 'unpublish' && withdraw.hidden) return;
+    if (action === 'publish' && (!nickname || !consent.checked || !count(value))) return;
+    const serial = ++version;
     for (const button of field('Tools').children)
       button.setAttribute('aria-pressed', String(button.dataset.key === tool));
     for (const button of field('Metrics').querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.key === metric));
     }
-    text(
-      'Title',
-      label +
-        (unit === 'Token' && metric !== 'tokens'
-          ? worldText(' Token', ['input', 'output', 'reasoning'].includes(metric) ? ' tokens' : '')
-          : ''),
-    );
-    text('Note', note);
-    text('Scope', year + '　/　' + scope);
-    text('Value', count(value) ? fmt(value) + ' ' + unit : worldText('暂无记录', 'No data'));
-    text('Place', '');
+    // Commit the heading, personal score and rows together, even on a slow connection.
+    function render(entries) {
+      field('Personal').hidden = field('Insights').hidden = communityEnabled && !cloudReport.id;
+      if (!field('Insights').hidden) insight(model, year);
+      text(
+        'Title',
+        label +
+          (unit === 'Token' && metric !== 'tokens'
+            ? worldText(' Token', ['input', 'output', 'reasoning'].includes(metric) ? ' tokens' : '')
+            : ''),
+      );
+      text('Note', note);
+      text('Scope', year + '　/　' + scope);
+      text('Value', count(value) ? fmt(value) + ' ' + unit : worldText('暂无记录', 'No data'));
+      show(entries, unit);
+    }
     if (!communityEnabled) text('Mode', worldText('离线预览 · 示例榜', 'Offline · Demo'));
-    field('Entries').replaceChildren();
     field('Refresh').hidden = !communityEnabled;
-    field('Upload').hidden = field('Login').hidden = field('Join').hidden = withdraw.hidden = true;
-    consent.checked = false;
     writing = action !== 'board';
     updateButtons();
     if (!communityEnabled) {
@@ -322,7 +366,7 @@ function worldText(zh, en) {
           'Ties share a rank. Your data stays out of the demo. View public rankings online without signing in or uploading.',
         ),
       );
-      show(model.examples(year, tool, metric, family), unit);
+      render(model.examples(year, tool, metric, family));
       return;
     }
     loading(true);
@@ -334,15 +378,19 @@ function worldText(zh, en) {
         action,
         action === 'publish' ? { ...query, value, reportId, nickname, consent: true, publicConsent: true } : query,
       );
-      if (serial !== version) return;
-      show(result.entries, unit);
+      if (serial !== version || rediscover) return;
+      field('Login').hidden = true;
+      render(result.entries);
       const joined = result.mine.includes(metric);
       withdraw.hidden = !joined;
       const eligible = reportId && !joined && count(value);
       nicknameLink.hidden = !eligible || !!nickname;
       field('Join').hidden = !eligible || !nickname;
       field('Upload').hidden = !!reportId || joined;
-      if (field('Join').hidden) return;
+      if (field('Join').hidden) {
+        text('ConsentText', '');
+        return;
+      }
       const score = [year, scope, label, fmt(value) + ' ' + unit].join(' · ');
       text('ConsentText', t(
         '我同意向所有访客（含未登录者）公开我的 Fun 昵称「' + nickname + '」、头像和这一项成绩：' + score + '。可随时退出。',
@@ -356,8 +404,10 @@ function worldText(zh, en) {
     } finally {
       if (serial === version) {
         writing = false;
-        loading(false);
-        updateButtons();
+        if (rediscover) {
+          rediscover = false;
+          discover();
+        } else loading(false);
       }
     }
   }
@@ -374,6 +424,7 @@ function worldText(zh, en) {
   field('Refresh').onclick = discover;
   publish.onclick = () => refresh('publish');
   withdraw.onclick = async () => {
+    if (withdraw.disabled || withdraw.hidden) return;
     const current = version;
     const question = t(
       '退出此榜？你的成绩将从该榜单移除，其他榜单不受影响。',

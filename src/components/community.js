@@ -291,6 +291,7 @@ const cloudReport = (() => {
       return false;
     }
   }
+  let accountChannel;
   if (communityEnabled) {
     const check = () =>
       communityApi('me')
@@ -301,9 +302,9 @@ const cloudReport = (() => {
       if (insetState?.sheet.id === 'highlights' || requested) check();
     });
     if ('BroadcastChannel' in window) {
-      const channel = new BroadcastChannel('yr-account');
-      channel.onmessage = () => {
-        if (requested) location.reload();
+      accountChannel = new BroadcastChannel('yr-account');
+      accountChannel.onmessage = event => {
+        if (requested && event.data !== 'profile') location.reload();
         else {
           window.dispatchEvent(new Event('yr-account-changed'));
           if (insetState?.sheet.id === 'highlights') check();
@@ -322,6 +323,9 @@ const cloudReport = (() => {
       return current?.profile || (communityEnabled ? {} : data);
     },
     portal: !!requested,
+    notifyProfile() {
+      accountChannel?.postMessage('profile');
+    },
     sync,
     open,
     boot,
